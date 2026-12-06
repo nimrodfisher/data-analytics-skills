@@ -9,6 +9,8 @@ data-analytics-skills/
 ├── STRUCTURE.md            # This file
 ├── skill-map.svg           # Visual skill map (rendered inline in README)
 ├── validate_skills.py      # Skill structure validation script
+├── .claude-plugin/         # Claude Code marketplace manifest (marketplace.json)
+├── skill-zips/             # Upload-ready skill zips for the Claude app
 └── .gitignore
 ```
 
@@ -57,7 +59,7 @@ Every skill lives inside its category folder. Most skills follow this full layou
 | ab-test-analysis | ✓ | ✓ | ✓ |
 | business-metrics-calculator | ✓ | ✓ | ✓ |
 
-### 04-data-storytelling-visualization/ — 5 skills
+### 04-data-storytelling-visualization/ — 6 skills
 | Skill | scripts | references | assets |
 |-------|:-------:|:----------:|:------:|
 | insight-synthesis | — | ✓ | ✓ |
@@ -65,6 +67,7 @@ Every skill lives inside its category folder. Most skills follow this full layou
 | executive-summary-generator | — | ✓ | ✓ |
 | dashboard-specification | — | ✓ | ✓ |
 | data-narrative-builder | — | ✓ | ✓ |
+| community-wrapped-video | ✓ | ✓ | ✓ |
 
 ### 05-stakeholder-communication/ — 5 skills
 | Skill | scripts | references | assets |
@@ -87,11 +90,11 @@ Every skill lives inside its category folder. Most skills follow this full layou
 
 | | Count |
 |-|------:|
-| Total skills | 31 |
+| Total skills | 32 |
 | Categories | 6 |
-| Skills with scripts | 21 |
-| Skills with references | 31 |
-| Skills with assets | 31 |
+| Skills with scripts | 22 |
+| Skills with references | 32 |
+| Skills with assets | 32 |
 
 ## Adding Company-Specific Content
 

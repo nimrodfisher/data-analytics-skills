@@ -1,0 +1,21 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "data-analytics-skills",
+  "description": "Data analytics skills for Claude by Nimrod Fisher",
+  "owner": {
+    "name": "Nimrod Fisher",
+    "url": "https://github.com/nimrodfisher"
+  },
+  "plugins": [
+    {
+      "name": "community-wrapped-video",
+      "source": "./",
+      "strict": false,
+      "description": "Spotify-Wrapped-style recap video for a community or team, built from a WhatsApp chat export",
+      "version": "1.0.0",
+      "category": "data-storytelling",
+      "tags": ["video", "wrapped", "whatsapp", "community", "hyperframes"],
+      "skills": ["./04-data-storytelling-visualization/community-wrapped-video"]
+    }
+  ]
+}

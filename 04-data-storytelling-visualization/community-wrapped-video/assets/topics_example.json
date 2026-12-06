@@ -1,0 +1,11 @@
+{
+  "Claude": "claude",
+  "ChatGPT": "chatgpt|openai|\\bgpt",
+  "Agents": "agent",
+  "Evals": "\\beval",
+  "MCP": "\\bmcp\\b",
+  "Semantic layer": "semantic",
+  "dbt": "\\bdbt\\b",
+  "Snowflake": "snowflake",
+  "Tableau": "tableau"
+}

@@ -1,0 +1,34 @@
+{
+  "community": "Your Community",
+  "title_word": "WRAPPED",
+  "period_label": "Jan – Dec 2026",
+  "source_line": "Source: WhatsApp group export",
+  "weekend_days": ["Saturday", "Sunday"],
+  "palette": {"navy": "#172533"},
+  "logo": {"video": "media/logo-loop.mp4"},
+  "emoji_font": "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf",
+  "captions": {
+    "busiest_day": "The day everyone tried the new release",
+    "debate": {"subject": "Tool X:", "question": "keep it or kill it?", "side_a": "KEEP", "side_b": "KILL", "note": "Flared up twice this year."},
+    "shift_line": "Building agents → measuring them",
+    "peak_hour": "Data talk is lunch talk",
+    "voices_line": "We see you. Say more next year.",
+    "emoji_line": "A community that says thanks."
+  },
+  "events": {
+    "headline": "12 webinars",
+    "note": "Speakers from Company A, Company B & more",
+    "speakers": [{"name": "Dana Cohen", "photo": "media/speakers/dana.jpg"}, {"name": "Avi Levi"}]
+  },
+  "meetups": {
+    "headline": "3 meetups",
+    "line": "200+ people in the room",
+    "hosts": "Host A · Host B",
+    "photos": ["media/photos/01.jpg", "media/photos/02.jpg", "media/photos/03.jpg"]
+  },
+  "companies": {
+    "count": 120,
+    "logos": [{"file": "media/logos/company-a.png"}, {"file": "media/logos/company-b.svg", "label": "Company B"}]
+  },
+  "outro": {"members": 500, "signoff": "See you in 2027.", "url": "your-community.com"}
+}

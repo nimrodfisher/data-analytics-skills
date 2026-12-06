@@ -2,13 +2,13 @@
 
 # Data Analytics Skills for Claude & Codex
 
-**31 portable AI-powered skills that turn Claude or Codex into a hands-on analytics partner**
+**32 portable AI-powered skills that turn Claude or Codex into a hands-on analytics partner**
 
 *No setup required · Works for any company or industry*
 
 <br>
 
-[![](https://img.shields.io/badge/31_Skills-4a9eed?style=for-the-badge)](./README.md#-skill-categories)&nbsp;
+[![](https://img.shields.io/badge/32_Skills-4a9eed?style=for-the-badge)](./README.md#-skill-categories)&nbsp;
 [![](https://img.shields.io/badge/6_Categories-8b5cf6?style=for-the-badge)](./README.md#-skill-categories)&nbsp;
 [![](https://img.shields.io/badge/Zero_Setup-22c55e?style=for-the-badge)](./README.md#-quick-start)&nbsp;
 [![](https://img.shields.io/badge/Any_Industry-f59e0b?style=for-the-badge)](./README.md#why-these-skills-are-different)
@@ -20,6 +20,22 @@
 ## What's in this repo?
 
 A structured library of **skills** (reusable instruction sets) that Claude Code or Codex activates on demand to help with every stage of the analyst workflow: from data quality checks and deep-dive analysis, through documentation and dashboards, all the way to stakeholder communication. Skills follow the open Agent Skills standard (a plain `SKILL.md` format), so they also work with other compatible agents like Cursor and Windsurf.
+
+---
+
+## 🎬 New: Community Wrapped video
+
+Turn your WhatsApp group into a Spotify-Wrapped-style recap video (9:16, ready for Reels, Stories and LinkedIn). Export the chat, hand it to Claude and say *"make our Wrapped"*. The skill computes privacy-safe stats (percentages only: no names, phone numbers or quotes), asks for your logo and event photos step by step, and renders the video with the open-source [HyperFrames](https://github.com/heygen-com/hyperframes).
+
+**Claude Code:**
+```
+/plugin marketplace add nimrodfisher/data-analytics-skills
+/plugin install community-wrapped-video@data-analytics-skills
+```
+
+**Claude app (web / desktop):** download [`community-wrapped-video.zip`](./skill-zips/community-wrapped-video.zip), then go to **Customize → Skills → + → Create skill → Upload a skill**. Requires *Code execution and file creation* to be on in Settings → Capabilities.
+
+[Read the skill →](04-data-storytelling-visualization/community-wrapped-video/SKILL.md)
 
 ---
 
@@ -100,7 +116,7 @@ Each skill asks targeted questions to gather exactly what it needs, then execute
 </details>
 
 <details>
-<summary><b>🎨 04 &nbsp;·&nbsp; Data Storytelling & Visualization</b> &nbsp;&nbsp; <code>5 skills</code></summary>
+<summary><b>🎨 04 &nbsp;·&nbsp; Data Storytelling & Visualization</b> &nbsp;&nbsp; <code>6 skills</code></summary>
 <br>
 
 *Turn raw findings into insights that drive decisions.*
@@ -112,6 +128,7 @@ Each skill asks targeted questions to gather exactly what it needs, then execute
 | **[executive-summary-generator](04-data-storytelling-visualization/executive-summary-generator/)** | Concise executive-ready summaries of complex analysis |
 | **[dashboard-specification](04-data-storytelling-visualization/dashboard-specification/)** | Full dashboard requirements with metrics and layout |
 | **[data-narrative-builder](04-data-storytelling-visualization/data-narrative-builder/)** | Craft a compelling story arc from analytical findings |
+| **[community-wrapped-video](04-data-storytelling-visualization/community-wrapped-video/)** | Spotify-Wrapped-style recap video for a community, built from a WhatsApp chat export |
 
 </details>
 

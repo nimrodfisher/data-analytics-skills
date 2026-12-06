@@ -56,3 +56,11 @@ htmlcov/
 # Environment
 .env
 .env.local
+
+# Never commit chat exports or community media used for a Wrapped video
+WhatsApp Chat*
+_chat.txt
+**/raw/
+stats.json
+wrapped.config.json
+*.mp4
