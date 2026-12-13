@@ -4,12 +4,26 @@
 
 ```
 data-analytics-skills/
-├── README.md               # Main documentation with embedded skill map
-├── QUICKSTART.md           # 5-minute getting started guide
-├── STRUCTURE.md            # This file
-├── skill-map.svg           # Visual skill map (rendered inline in README)
-├── validate_skills.py      # Skill structure validation script
-└── .gitignore
+├── README.md                    # Landing page
+├── QUICKSTART.md                # 5-minute getting started guide
+├── STRUCTURE.md                 # This file
+├── CLAUDE.md                    # Contributor guidance for Claude Code
+├── skill-map.svg                # Skill map (rendered in README)
+├── assets/banner.svg            # README banner
+├── validate_skills.py           # Skill structure validation
+├── 01-… 06-…/                   # The 26 skills, by category
+│
+│   Claude Code plugin (data-analytics)
+├── .claude-plugin/
+│   ├── plugin.json              # Manifest; "skills" lists the six category folders
+│   └── marketplace.json         # Lets users run /plugin marketplace add nimrodfisher/data-analytics-skills
+├── commands/                    # 8 workflow commands (/data-analytics:why-did-it-move, ...)
+├── agents/analysis-reviewer.md  # Independent reviewer subagent
+├── output-styles/analyst.md     # Answer-first analyst output style
+└── hooks/
+    ├── hooks.json               # PreToolUse SQL guardrail + SessionStart context check
+    ├── sql_guard.py             # Reuses sql-review/scripts/sql_lint.py; always fail-open
+    └── session_context.py       # Reports whether DATA_CONTEXT.md exists
 ```
 
 ## Skill Structure Pattern
@@ -90,7 +104,7 @@ Every skill lives inside its category folder. Most skills follow this full layou
 
 ## Adding Company-Specific Content
 
-Drop files into any skill's `references/` folder to give Claude persistent context without modifying the core `SKILL.md`:
+The fastest route is a project-level `DATA_CONTEXT.md` (run `/data-analytics:setup-data-context`), which every skill reads. For skill-specific context, you can also drop files into any skill's `references/` folder to give Claude persistent context without modifying the core `SKILL.md`:
 
 ```
 skill-name/

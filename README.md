@@ -1,53 +1,108 @@
 <div align="center">
 
-# Data Analytics Skills for Claude & Codex
-
-**26 portable AI-powered skills that turn Claude or Codex into a hands-on analytics partner**
-
-*No setup required · Works for any company or industry*
+<img src="./assets/banner.svg" alt="data-analytics-skills: make Claude a data analyst you can trust" width="100%">
 
 <br>
 
-[![](https://img.shields.io/badge/26_Skills-4a9eed?style=for-the-badge)](./README.md#-skill-categories)&nbsp;
-[![](https://img.shields.io/badge/6_Categories-8b5cf6?style=for-the-badge)](./README.md#-skill-categories)&nbsp;
-[![](https://img.shields.io/badge/Zero_Setup-22c55e?style=for-the-badge)](./README.md#-quick-start)&nbsp;
-[![](https://img.shields.io/badge/Any_Industry-f59e0b?style=for-the-badge)](./README.md#why-these-skills-are-different)
+[![skills](https://img.shields.io/badge/skills-26-141619?style=flat-square&labelColor=141619&color=D4F23A)](#-the-26-skills)
+[![plugin](https://img.shields.io/badge/claude_code-plugin-141619?style=flat-square&labelColor=141619&color=D4F23A)](#-install)
+[![codex](https://img.shields.io/badge/works_in-Codex-141619?style=flat-square&labelColor=141619&color=D4F23A)](#-install)
+[![license](https://img.shields.io/badge/license-MIT-141619?style=flat-square&labelColor=141619&color=D4F23A)](./LICENSE)
+[![stars](https://img.shields.io/github/stars/nimrodfisher/data-analytics-skills?style=flat-square&labelColor=141619&color=D4F23A)](https://github.com/nimrodfisher/data-analytics-skills/stargazers)
+
+**Data analysis skills for Claude Code and Codex: check the data, explain why metrics move, catch SQL that runs but is wrong, and turn findings into decisions.**
 
 </div>
 
 ---
 
-## What's in this repo?
+## The problem
 
-A structured library of **skills** (reusable instruction sets) that Claude Code or Codex activates on demand to help with every stage of the analyst workflow: from data quality checks and deep-dive analysis, through documentation and dashboards, all the way to stakeholder communication. Skills follow the open Agent Skills standard (a plain `SKILL.md` format), so they also work with other compatible agents like Cursor and Windsurf.
+AI writes SQL fast. Getting a **number you can defend** is the hard part. The query runs, the chart looks fine, and the join quietly doubled revenue. Then a stakeholder asks *"why did conversion drop?"* and you need an answer by noon.
 
----
+This repo gives Claude and Codex the analyst judgment that generic AI tools skip: definitions first, data checks before conclusions, decomposed drivers instead of guesses, and a reviewer that tries to break the result before your VP does.
 
-## 🗺️ Skill Map
+## ⚡ Install
 
-![Data Analytics Skill Map](./skill-map.svg)
+**Claude Code (recommended, full plugin):**
 
-> [Open interactive version on Excalidraw](https://excalidraw.com/#json=wWcmLjEVHAYl4I4fynPSm,d8UC4Lexp2iSy5OPfIyJPQ)
+```
+/plugin marketplace add nimrodfisher/data-analytics-skills
+/plugin install data-analytics@nimrodfisher
+```
 
----
+You get all 26 skills, 8 workflow commands, the SQL guardrail hook, a reviewer agent and an analyst output style.
 
-## Why these skills are different
+**Codex, or skills only:** copy the skill folders you want.
 
-> [!NOTE]
-> Traditional AI assistants require extensive upfront configuration — schemas, metric definitions, business rules — before they're useful. **These skills work on-demand.**
+```bash
+git clone https://github.com/nimrodfisher/data-analytics-skills.git
+cp -r data-analytics-skills/03-data-analysis-investigation/metric-movement-explainer ~/.claude/skills/   # Claude Code
+cp -r data-analytics-skills/03-data-analysis-investigation/metric-movement-explainer ~/.agents/skills/   # Codex
+```
 
-| Traditional approach | These skills |
-|---------------------|--------------|
-| Needs prep before use | Zero setup required |
-| Breaks when business rules change | Adapts naturally |
-| Company-specific, hard to share | Portable across any org |
-| Silent on assumptions | Teaches you what context matters |
+Skills use the open Agent Skills format (`SKILL.md`), so they also work in other compatible agents. First time? [QUICKSTART.md](./QUICKSTART.md) takes 5 minutes.
 
-Each skill asks targeted questions to gather exactly what it needs, then executes a complete, structured workflow.
+## 🎯 What people use it for
 
----
+| You hear... | Run | What happens |
+|---|---|---|
+| "Why did revenue / conversion drop?" | `/data-analytics:why-did-it-move` | Rules out data issues, splits the change into mix vs. rate by segment, names the driver with its share of the change |
+| "Can I trust this query?" | `/data-analytics:review-sql` | Flags fan-out joins, NULL traps, LEFT JOINs turned INNER, date-boundary bugs, average-of-ratios |
+| "Here's a new dataset" | `/data-analytics:check-my-data` | Profiles the data and scores quality before anyone builds on it |
+| "Quick question..." (it never is) | `/data-analytics:triage` | Classifies the request, answers lookups fast, scopes the rest |
+| "Should we A/B test this?" | `/data-analytics:plan-experiment` | Sample size, duration, guardrails and decision rules, before launch |
+| "Send me the weekly numbers" | `/data-analytics:weekly-report` | WoW / YoY / vs. target table, anomaly flags, what changed and why |
+| "Give me the summary for leadership" | `/data-analytics:exec-summary` | QA-checked, decision-ready summary for a named audience |
+| "Claude doesn't know our tables" | `/data-analytics:setup-data-context` | Drafts a `DATA_CONTEXT.md` with tables, metric definitions and gotchas, loaded every session |
 
-## 📚 Skill Categories
+No command needed either: describe the task in plain words and the right skill activates.
+
+## 🔍 Example: SQL that runs but is wrong
+
+```sql
+SELECT o.customer_id, SUM(o.amount) AS revenue
+FROM orders o
+LEFT JOIN refunds r ON r.order_id = o.id
+WHERE r.status = 'approved'
+  AND o.created_at BETWEEN '2026-11-01' AND '2026-11-30'
+GROUP BY 1
+```
+
+It runs. It returns plausible numbers. It is wrong twice. `sql-review` (and the plugin's hook, before the query even reaches your warehouse) says:
+
+```
+[WARN ] left-join-filtered  WHERE filters on 'r.status' from a LEFT JOIN: rows with no match are dropped (acts as INNER JOIN)
+[WARN ] between-dates       BETWEEN with date literals on a timestamp column excludes most of the end date
+[INFO ] join-fanout         Aggregation after a JOIN: confirm the joined table is unique on the join key
+[INFO ] hardcoded-dates     Hardcoded dates 2026-11-01, 2026-11-30: confirm the time zone and that the period is complete
+```
+
+And for *"why did conversion drop?"*, `metric-movement-explainer` decomposes the change instead of guessing:
+
+```
+Metric: 0.04133 -> 0.03543  (change -0.005902, -14.3%)
+  mix_effect     -0.005244  (89% of change)
+  rate_effect    -0.0006577  (11% of change)
+Headline: 'paid_social' explains 71% of the change, mostly via mix effect.
+```
+
+Translation: no channel got worse. Low-converting paid social traffic doubled its share. That's a very different conversation than "conversion is broken".
+
+## 🧩 What's in the plugin
+
+| Part | What it does |
+|---|---|
+| **26 skills** | The analyst playbooks below, with tested Python helpers (pandas + numpy only) |
+| **8 commands** | The workflows in the table above, under `/data-analytics:` |
+| **SQL guardrail hook** | Checks SQL before Claude runs it (psql, bq, snowsql, duckdb… and database MCP tools). Asks before destructive statements, warns on correctness traps. Never blocks a safe query. Turn off with `DATA_ANALYTICS_SQL_GUARD=off` |
+| **Session check** | At session start, tells Claude whether a `DATA_CONTEXT.md` exists so it stops re-asking about your schema |
+| **`analysis-reviewer` agent** | An independent skeptic: re-derives key numbers, hunts fan-out and wrong denominators, returns **SHIP / SHIP WITH CAVEATS / FIX FIRST** |
+| **Analyst output style** | Answer first, the SQL behind every number, definitions, a confidence level, short caveats. Pick it under Output style in `/config` |
+
+## 📚 The 26 skills
+
+<img src="./skill-map.svg" alt="Skill map: 26 data analytics skills grouped into 6 jobs" width="100%">
 
 <details>
 <summary><b>🔍 01 &nbsp;·&nbsp; Data Quality & Validation</b> &nbsp;&nbsp; <code>3 skills</code></summary>
@@ -141,115 +196,47 @@ Each skill asks targeted questions to gather exactly what it needs, then execute
 
 </details>
 
+## 🧭 Start here
+
+| You are... | Start with |
+|---|---|
+| **Data / BI analyst** drowning in ad-hoc asks | `/data-analytics:triage` → `metric-movement-explainer` → `executive-summary` |
+| **Analytics engineer** who owns the definitions | `data-context-setup` → `semantic-model-builder` → `sql-review` |
+| **Product analyst / data scientist** running tests | `experiment-design` → `ab-test-analysis` → `funnel-analysis` |
+| **Data lead** who reviews others' work | `analysis-qa` + the `analysis-reviewer` agent |
+| **New to a dataset** | `programmatic-eda` → `data-quality-audit` |
+
+## 🧠 Make it know your data
+
+Generic AI is generic because it doesn't know that `orders` has test accounts or that "active" means 2+ sessions. Run `/data-analytics:setup-data-context` once. It drafts a `DATA_CONTEXT.md` at your project root with tables, grain, join keys, metric definitions and known gotchas. Fill in what only you know, commit it, and every skill uses it.
+
+## How the skills work
+
+1. **Ask for the minimum context**: only what's needed to start.
+2. **Run a structured workflow**: the same steps an experienced analyst follows, with scripts where math matters.
+3. **Surface assumptions**: anything uncertain is flagged, not silently assumed.
+4. **Deliver a consistent output**: templates you can share or iterate on.
+
+Every skill ends with **Common traps**, the mistakes that make analysis wrong in practice. See [STRUCTURE.md](./STRUCTURE.md) to build your own.
+
 ---
+
+## Built by Nimrod Fisher
+
+I'm a data person who builds AI systems: 12 years in data and analytics, now helping data teams at companies like Elementor, Gong and Artlist work with AI agents. These skills come from that work.
+
+- 🌐 **[nimrodfisher.com](https://nimrodfisher.com)**: advisory and hands-on AI builds for data teams
+- 📚 **[AI Analytics Hub](https://nimrodfisher.com/content)**: free articles, playbooks, MCP and platform directories, weekly updates
+- 🤝 Want this tuned to your team's data and workflows? **[Discuss a project](https://nimrodfisher.com/contact)**
+
 ## 📐 Also by the maintainer
 
-**[Caliboard](https://caliboard.pro/)** — visual plan review for Claude Code and Codex. See what your agent plans before it writes code: review exact steps, challenge decisions, and approve the revision that becomes code.
+**[Caliboard](https://caliboard.pro/)**: visual plan review for Claude Code and Codex. See what your agent plans before it writes code: review exact steps, challenge decisions, and approve the revision that becomes code.
 
 ---
 
 <div align="center">
 
-**Version:** 1.2.0 &nbsp;·&nbsp; **Maintainer:** Nimrod Fisher &nbsp;·&nbsp; **Last Updated:** September 2026
-
-
-## 🚀 Quick Start
-
-### Install
-
-Each skill is a folder containing a `SKILL.md` (plus optional `scripts/`, `references/`, and `assets/`). Clone the repo and copy the skills you want into your agent's skills directory:
-
-```bash
-git clone https://github.com/nimrodfisher/data-analytics-skills.git
-```
-
-**Claude Code:** personal skills (all projects) go in `~/.claude/skills/`, project skills in `.claude/skills/` inside your project:
-
-```bash
-cp -r 01-data-quality-validation/programmatic-eda ~/.claude/skills/
-```
-
-**Codex:** user skills (all repos) go in `~/.agents/skills/`, repo skills in `.agents/skills/` at the repository root:
-
-```bash
-cp -r 01-data-quality-validation/programmatic-eda ~/.agents/skills/
-```
-
-New here? [QUICKSTART.md](./QUICKSTART.md) walks you through your first skill in 5 minutes, and [STRUCTURE.md](./STRUCTURE.md) explains how every skill is packaged.
-
-> [!TIP]
-> Describe your task to Claude or Codex naturally — it will select and activate the right skill automatically. No slash commands needed.
-
-**Example:**
-
-```
-You:    "I need to understand why our activation rate dropped 12% last week"
-Agent:  [activates metric-movement-explainer, asks for metric data and context]
-You:    [provides data and business context]
-Agent:  [runs structured investigation with hypothesis testing]
-```
-
-### Which skill to start with?
-
-| You need to... | Start here |
-|---------------|-----------|
-| Explore an unfamiliar dataset | `programmatic-eda` → `data-quality-audit` |
-| Write or review SQL | `sql-review` + `data-dictionary` |
-| Understand a metric drop/spike | `metric-movement-explainer` |
-| Analyze experiment results | `ab-test-analysis` |
-| Build a dashboard | `dashboard-specification` + `visualization-builder` |
-| Present to leadership | `data-storytelling` + `executive-summary` |
-| Document your methodology | `analysis-documentation` + `explain-methodology` |
-| Start a complex analysis | `analysis-planning` first, always |
-
----
-
-## 📖 How skills work
-
-Each skill follows the same **on-demand context pattern**:
-
-1. **Request minimum viable context** — your agent asks only what's essential to start
-2. **Execute the workflow** — structured, step-by-step analytical process
-3. **Surface assumptions** — anything uncertain is flagged, not silently assumed
-4. **Deliver a consistent output** — templated result you can share or iterate on
-
-> [!NOTE]
-> Skills degrade gracefully: if you can't provide everything, your agent states what it's assuming and proceeds.
-
----
-
-## 🛠️ Customization
-
-Skills work out-of-the-box. To make them company-specific, add a `references/` folder inside any skill with:
-
-```
-skill-name/
-├── SKILL.md
-└── references/
-    ├── company-schema.md       ← your table/column definitions
-    ├── metric-definitions.md   ← standard metric formulas
-    └── business-rules.md       ← thresholds, edge cases, etc.
-```
-
-Your agent will pull this context automatically when the skill runs.
-
----
-
-## 🎓 Suggested ramp-up
-
-**Week 1 — Get comfortable**
-- Run `programmatic-eda` on a familiar dataset
-- Practice providing context when your agent asks
-- Use `analysis-planning` at the start of your next project
-
-**Week 2–3 — Add your core toolkit**
-- Set up `semantic-model-builder` for your key metrics (saves time forever)
-- Add `sql-review` to your SQL workflow
-- Pick 2 analysis skills that match your domain
-
-**Week 4+ — Go advanced**
-- Chain 4–5 skills end-to-end on a full project
-- Add company-specific references to the skills you use most
-- Build team context documents for shared onboarding
+**v2.0.0** · MIT · Made by [Nimrod Fisher](https://nimrodfisher.com) · ⭐ Star the repo if it saved you a bad number
 
 </div>
