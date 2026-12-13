@@ -86,7 +86,7 @@ def main() -> None:
     if risks:
         lines = "\n".join(f"- [{i['severity']}] {i['rule']}: {i['message']}" for i in risks)
         out["additionalContext"] = (
-            "data-analytics SQL guardrail flagged risks in the query just run. Before reporting its result, "
+            "data-analytics SQL guardrail flagged risks in this query. Before reporting its result, "
             "verify each one (see the sql-review skill, references/ai_sql_traps.md) and tell the user what you checked:\n"
             + lines
         )
