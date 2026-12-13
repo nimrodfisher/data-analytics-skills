@@ -1,0 +1,33 @@
+{
+  "name": "data-analytics",
+  "version": "2.0.0",
+  "description": "Analyst-judgment skills for Claude: trust your numbers, explain why metrics move, define metrics once, and communicate findings. 26 skills, workflow commands, a SQL guardrail hook, an analyst output style, and a reviewer subagent.",
+  "author": {
+    "name": "Nimrod Fisher",
+    "url": "https://nimrodfisher.com"
+  },
+  "homepage": "https://github.com/nimrodfisher/data-analytics-skills",
+  "repository": "https://github.com/nimrodfisher/data-analytics-skills",
+  "license": "MIT",
+  "keywords": [
+    "data-analytics",
+    "sql",
+    "analytics-engineering",
+    "ab-testing",
+    "data-quality",
+    "kpi",
+    "dbt",
+    "business-intelligence"
+  ],
+  "skills": [
+    "./01-data-quality-validation",
+    "./02-documentation-knowledge",
+    "./03-data-analysis-investigation",
+    "./04-data-storytelling-visualization",
+    "./05-stakeholder-communication",
+    "./06-workflow-optimization"
+  ],
+  "network": {
+    "hosts": []
+  }
+}

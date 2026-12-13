@@ -35,6 +35,24 @@ python 03-data-analysis-investigation/ab-test-analysis/scripts/ab_test_analyzer.
 └── assets/           # Optional. Output templates (Markdown, YAML, HTML)
 ```
 
+### Claude Code plugin
+
+The repo root is also a Claude Code plugin (`data-analytics`) and its own marketplace (`nimrodfisher`):
+
+```
+.claude-plugin/plugin.json       # manifest; "skills" lists the six NN-category folders
+.claude-plugin/marketplace.json  # /plugin marketplace add nimrodfisher/data-analytics-skills
+commands/                        # workflow slash commands (/data-analytics:why-did-it-move, ...)
+agents/analysis-reviewer.md      # independent reviewer subagent
+output-styles/analyst.md         # answer-first, SQL receipt, confidence
+hooks/hooks.json                 # PreToolUse SQL guardrail + SessionStart data-context check
+hooks/sql_guard.py               # reuses sql-review/scripts/sql_lint.py; fail-open
+```
+
+- Validate with `claude plugin validate .` after changing any of these (and `python validate_skills.py` for skills).
+- A new skill folder inside an existing category is picked up automatically; a new category folder must be added to `skills` in `plugin.json`.
+- Hooks must stay fail-open (always exit 0) and stdlib-only; `sql_lint.py` is imported by the hook, so keep its `lint_sql()` signature stable.
+
 ### Category organization
 
 | # | Category | Skills |
