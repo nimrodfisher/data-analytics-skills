@@ -18,7 +18,7 @@ After requirements are gathered and before any data is touched. Planning is espe
 
 # Inputs the skill needs
 
-- Analysis brief or requirements doc (from `stakeholder-requirements-gathering` skill)
+- Analysis brief or requirements doc (from `request-triage` skill)
 - Available data sources
 - Deadline and resource constraints
 

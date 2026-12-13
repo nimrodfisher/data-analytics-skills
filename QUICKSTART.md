@@ -79,7 +79,7 @@ Claude: [runs systematic EDA with quality checks]
 ### Scenario 2: Writing SQL Queries
 
 **Task**: Validate a query before running  
-**Skill**: `query-validation`
+**Skill**: `sql-review`
 
 ```
 You: "Can you review this SQL query for performance issues?"
@@ -122,7 +122,7 @@ Claude: [creates structured documentation optimized for future use]
 **Goal**: Understand the on-demand context pattern
 
 ### Week 2: Expand
-4. Add `query-validation` for SQL work
+4. Add `sql-review` for SQL work
 5. Try `semantic-model-builder` for your key metrics
 6. Pick one analysis skill (cohort/funnel/segmentation)
 
@@ -203,7 +203,7 @@ Don't skip these - they improve quality!
 2. Use programmatic-eda to check quality
 3. Use business-metrics-calculator for KPIs
 4. Use time-series-analysis to spot anomalies
-5. Use root-cause-investigation if issues found
+5. Use metric-movement-explainer if issues found
 6. Use executive-summary for stakeholder update
 ```
 
@@ -217,7 +217,7 @@ Don't skip these - they improve quality!
 
 ### Pattern: Ad-Hoc Analysis Request
 ```
-1. Use stakeholder-requirements-gathering to clarify ask
+1. Use request-triage to clarify ask
 2. Use analysis-planning to break down the work
 3. Execute analysis with relevant skills
 4. Use explain-methodology to document approach
@@ -261,7 +261,7 @@ Claude: [provides summary first, waits for direction]
 ## 📚 Next Steps
 
 ### Explore All Skills
-Browse the [README](README.md) to see all 24 skills across 6 categories, including the visual skill map.
+Browse the [README](README.md) to see all 26 skills across 6 categories, including the visual skill map.
 
 ---
 

@@ -41,4 +41,4 @@ Builds trust by showing the work. Two inputs, same goal:
 ## Common traps
 - Explaining every step in equal detail. Lead with the one decision that most affects the result.
 - Omitting limitations to look confident. It backfires when the first question hits.
-- For an actual correctness review of SQL, use `query-validation`
+- For an actual correctness review of SQL, use `sql-review`

@@ -2,13 +2,13 @@
 
 # Data Analytics Skills for Claude & Codex
 
-**24 portable AI-powered skills that turn Claude or Codex into a hands-on analytics partner**
+**26 portable AI-powered skills that turn Claude or Codex into a hands-on analytics partner**
 
 *No setup required · Works for any company or industry*
 
 <br>
 
-[![](https://img.shields.io/badge/24_Skills-4a9eed?style=for-the-badge)](./README.md#-skill-categories)&nbsp;
+[![](https://img.shields.io/badge/26_Skills-4a9eed?style=for-the-badge)](./README.md#-skill-categories)&nbsp;
 [![](https://img.shields.io/badge/6_Categories-8b5cf6?style=for-the-badge)](./README.md#-skill-categories)&nbsp;
 [![](https://img.shields.io/badge/Zero_Setup-22c55e?style=for-the-badge)](./README.md#-quick-start)&nbsp;
 [![](https://img.shields.io/badge/Any_Industry-f59e0b?style=for-the-badge)](./README.md#why-these-skills-are-different)
@@ -59,7 +59,7 @@ Each skill asks targeted questions to gather exactly what it needs, then execute
 |-------|-------------|
 | **[programmatic-eda](01-data-quality-validation/programmatic-eda/)** | Systematic exploratory data analysis with automated sanity checks |
 | **[data-quality-audit](01-data-quality-validation/data-quality-audit/)** | Comprehensive quality assessment against business rules and schema |
-| **[query-validation](01-data-quality-validation/query-validation/)** | SQL review for correctness, performance, and edge cases |
+| **[sql-review](01-data-quality-validation/sql-review/)** | Catch SQL that runs but returns wrong numbers (fan-out, grain, date and NULL traps) |
 
 </details>
 
@@ -79,7 +79,7 @@ Each skill asks targeted questions to gather exactly what it needs, then execute
 </details>
 
 <details>
-<summary><b>📊 03 &nbsp;·&nbsp; Data Analysis & Investigation</b> &nbsp;&nbsp; <code>7 skills</code></summary>
+<summary><b>📊 03 &nbsp;·&nbsp; Data Analysis & Investigation</b> &nbsp;&nbsp; <code>8 skills</code></summary>
 <br>
 
 *Core workflows for the analytical heavy lifting.*
@@ -90,14 +90,15 @@ Each skill asks targeted questions to gather exactly what it needs, then execute
 | **[segmentation-analysis](03-data-analysis-investigation/segmentation-analysis/)** | Customer/user segmentation with actionable profiles |
 | **[funnel-analysis](03-data-analysis-investigation/funnel-analysis/)** | Conversion funnel with drop-off root-cause |
 | **[time-series-analysis](03-data-analysis-investigation/time-series-analysis/)** | Trend detection, seasonality, and forecasting |
-| **[root-cause-investigation](03-data-analysis-investigation/root-cause-investigation/)** | Structured diagnosis of unexpected metric changes |
+| **[metric-movement-explainer](03-data-analysis-investigation/metric-movement-explainer/)** | Explain why a metric moved: mix vs. rate, volume vs. value, segment contributions |
+| **[experiment-design](03-data-analysis-investigation/experiment-design/)** | Plan A/B tests: metrics, sample size, MDE, duration, decision rules |
 | **[ab-test-analysis](03-data-analysis-investigation/ab-test-analysis/)** | Rigorous experiment analysis with significance testing |
 | **[business-metrics-calculator](03-data-analysis-investigation/business-metrics-calculator/)** | Standard business metric calculation with benchmarks |
 
 </details>
 
 <details>
-<summary><b>🎨 04 &nbsp;·&nbsp; Data Storytelling & Visualization</b> &nbsp;&nbsp; <code>4 skills</code></summary>
+<summary><b>🎨 04 &nbsp;·&nbsp; Data Storytelling & Visualization</b> &nbsp;&nbsp; <code>5 skills</code></summary>
 <br>
 
 *Turn raw findings into insights that drive decisions.*
@@ -107,6 +108,7 @@ Each skill asks targeted questions to gather exactly what it needs, then execute
 | **[data-storytelling](04-data-storytelling-visualization/data-storytelling/)** | Prioritize findings into insights and build a story that drives a decision |
 | **[visualization-builder](04-data-storytelling-visualization/visualization-builder/)** | Chart type selection, design guidance, and spec generation |
 | **[executive-summary](04-data-storytelling-visualization/executive-summary/)** | Decision-ready summaries in plain, jargon-free business language |
+| **[recurring-report](04-data-storytelling-visualization/recurring-report/)** | Weekly/monthly KPI reports with WoW/YoY tables and anomaly flags |
 | **[dashboard-specification](04-data-storytelling-visualization/dashboard-specification/)** | Full dashboard requirements with metrics and layout |
 
 </details>
@@ -119,7 +121,7 @@ Each skill asks targeted questions to gather exactly what it needs, then execute
 
 | Skill | What it does |
 |-------|-------------|
-| **[stakeholder-requirements-gathering](05-stakeholder-communication/stakeholder-requirements-gathering/)** | Structured elicitation to clarify what stakeholders actually need |
+| **[request-triage](05-stakeholder-communication/request-triage/)** | Classify, scope, and prioritize ad-hoc data requests; answer lookups fast |
 | **[analysis-qa](05-stakeholder-communication/analysis-qa/)** | Pre-delivery QA of your own work or structured peer review |
 | **[explain-methodology](05-stakeholder-communication/explain-methodology/)** | Explain a method or a SQL query in plain language |
 | **[impact-quantification](05-stakeholder-communication/impact-quantification/)** | Estimate and frame the business impact of findings |
@@ -135,7 +137,7 @@ Each skill asks targeted questions to gather exactly what it needs, then execute
 | Skill | What it does |
 |-------|-------------|
 | **[analysis-planning](06-workflow-optimization/analysis-planning/)** | Structure the approach before diving in |
-| **[context-packager](06-workflow-optimization/context-packager/)** | Package context efficiently for AI-assisted analysis |
+| **[data-context-setup](06-workflow-optimization/data-context-setup/)** | Scaffold a DATA_CONTEXT.md so Claude knows your tables, metrics, and gotchas |
 
 </details>
 
@@ -182,7 +184,7 @@ New here? [QUICKSTART.md](./QUICKSTART.md) walks you through your first skill in
 
 ```
 You:    "I need to understand why our activation rate dropped 12% last week"
-Agent:  [activates root-cause-investigation, asks for metric data and context]
+Agent:  [activates metric-movement-explainer, asks for metric data and context]
 You:    [provides data and business context]
 Agent:  [runs structured investigation with hypothesis testing]
 ```
@@ -192,8 +194,8 @@ Agent:  [runs structured investigation with hypothesis testing]
 | You need to... | Start here |
 |---------------|-----------|
 | Explore an unfamiliar dataset | `programmatic-eda` → `data-quality-audit` |
-| Write or review SQL | `query-validation` + `data-dictionary` |
-| Understand a metric drop/spike | `root-cause-investigation` |
+| Write or review SQL | `sql-review` + `data-dictionary` |
+| Understand a metric drop/spike | `metric-movement-explainer` |
 | Analyze experiment results | `ab-test-analysis` |
 | Build a dashboard | `dashboard-specification` + `visualization-builder` |
 | Present to leadership | `data-storytelling` + `executive-summary` |
@@ -242,7 +244,7 @@ Your agent will pull this context automatically when the skill runs.
 
 **Week 2–3 — Add your core toolkit**
 - Set up `semantic-model-builder` for your key metrics (saves time forever)
-- Add `query-validation` to your SQL workflow
+- Add `sql-review` to your SQL workflow
 - Pick 2 analysis skills that match your domain
 
 **Week 4+ — Go advanced**

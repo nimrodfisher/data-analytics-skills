@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A library of 24 reusable analytical skill definitions for Claude, organized into 6 categories. Skills are Markdown-based instruction sets with optional Python utilities. This is a documentation + reference library, not a deployable application.
+A library of 26 reusable analytical skill definitions for Claude, organized into 6 categories. Skills are Markdown-based instruction sets with optional Python utilities. This is a documentation + reference library, not a deployable application.
 
 ## Validation
 
@@ -39,12 +39,12 @@ python 03-data-analysis-investigation/ab-test-analysis/scripts/ab_test_analyzer.
 
 | # | Category | Skills |
 |---|---|---|
-| 01 | data-quality-validation | programmatic-eda, data-quality-audit, query-validation |
+| 01 | data-quality-validation | programmatic-eda, data-quality-audit, sql-review |
 | 02 | documentation-knowledge | semantic-model-builder, analysis-documentation, data-dictionary, metric-reconciliation |
-| 03 | data-analysis-investigation | cohort-analysis, segmentation-analysis, funnel-analysis, time-series-analysis, root-cause-investigation, ab-test-analysis, business-metrics-calculator |
-| 04 | data-storytelling-visualization | data-storytelling, visualization-builder, executive-summary, dashboard-specification |
-| 05 | stakeholder-communication | stakeholder-requirements-gathering, analysis-qa, explain-methodology, impact-quantification |
-| 06 | workflow-optimization | analysis-planning, context-packager |
+| 03 | data-analysis-investigation | cohort-analysis, segmentation-analysis, funnel-analysis, time-series-analysis, metric-movement-explainer, experiment-design, ab-test-analysis, business-metrics-calculator |
+| 04 | data-storytelling-visualization | data-storytelling, visualization-builder, executive-summary, recurring-report, dashboard-specification |
+| 05 | stakeholder-communication | request-triage, analysis-qa, explain-methodology, impact-quantification |
+| 06 | workflow-optimization | analysis-planning, data-context-setup |
 
 ### Common skill chains
 

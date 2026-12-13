@@ -33,7 +33,7 @@ Every skill lives inside its category folder. Most skills follow this full layou
 |-------|:-------:|:----------:|:------:|
 | programmatic-eda | ✓ | ✓ | ✓ |
 | data-quality-audit | ✓ | ✓ | ✓ |
-| query-validation | ✓ | ✓ | ✓ |
+| sql-review | ✓ | ✓ | ✓ |
 
 ### 02-documentation-knowledge/ — 4 skills
 | Skill | scripts | references | assets |
@@ -43,29 +43,31 @@ Every skill lives inside its category folder. Most skills follow this full layou
 | data-dictionary | ✓ | ✓ | ✓ |
 | metric-reconciliation | ✓ | ✓ | ✓ |
 
-### 03-data-analysis-investigation/ — 7 skills
+### 03-data-analysis-investigation/ — 8 skills
 | Skill | scripts | references | assets |
 |-------|:-------:|:----------:|:------:|
 | cohort-analysis | ✓ | ✓ | ✓ |
 | segmentation-analysis | ✓ | ✓ | ✓ |
 | funnel-analysis | ✓ | ✓ | ✓ |
 | time-series-analysis | ✓ | ✓ | ✓ |
-| root-cause-investigation | ✓ | ✓ | ✓ |
+| metric-movement-explainer | ✓ | ✓ | ✓ |
+| experiment-design | ✓ | ✓ | ✓ |
 | ab-test-analysis | ✓ | ✓ | ✓ |
 | business-metrics-calculator | ✓ | ✓ | ✓ |
 
-### 04-data-storytelling-visualization/ — 4 skills
+### 04-data-storytelling-visualization/ — 5 skills
 | Skill | scripts | references | assets |
 |-------|:-------:|:----------:|:------:|
 | data-storytelling | — | ✓ | ✓ |
 | visualization-builder | ✓ | ✓ | ✓ |
 | executive-summary | ✓ | ✓ | ✓ |
+| recurring-report | ✓ | ✓ | ✓ |
 | dashboard-specification | — | ✓ | ✓ |
 
 ### 05-stakeholder-communication/ — 4 skills
 | Skill | scripts | references | assets |
 |-------|:-------:|:----------:|:------:|
-| stakeholder-requirements-gathering | — | ✓ | ✓ |
+| request-triage | — | ✓ | ✓ |
 | analysis-qa | ✓ | ✓ | ✓ |
 | explain-methodology | ✓ | ✓ | ✓ |
 | impact-quantification | ✓ | ✓ | ✓ |
@@ -74,17 +76,17 @@ Every skill lives inside its category folder. Most skills follow this full layou
 | Skill | scripts | references | assets |
 |-------|:-------:|:----------:|:------:|
 | analysis-planning | — | ✓ | ✓ |
-| context-packager | ✓ | ✓ | ✓ |
+| data-context-setup | ✓ | ✓ | ✓ |
 
 ## Summary Statistics
 
 | | Count |
 |-|------:|
-| Total skills | 24 |
+| Total skills | 26 |
 | Categories | 6 |
-| Skills with scripts | 20 |
-| Skills with references | 24 |
-| Skills with assets | 24 |
+| Skills with scripts | 22 |
+| Skills with references | 26 |
+| Skills with assets | 26 |
 
 ## Adding Company-Specific Content
 
