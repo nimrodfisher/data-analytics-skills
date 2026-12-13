@@ -35,16 +35,13 @@ Every skill lives inside its category folder. Most skills follow this full layou
 | data-quality-audit | ✓ | ✓ | ✓ |
 | query-validation | ✓ | ✓ | ✓ |
 
-### 02-documentation-knowledge/ — 7 skills
+### 02-documentation-knowledge/ — 4 skills
 | Skill | scripts | references | assets |
 |-------|:-------:|:----------:|:------:|
 | semantic-model-builder | ✓ | ✓ | ✓ |
-| analysis-documentation | — | ✓ | ✓ |
-| data-catalog-entry | ✓ | ✓ | ✓ |
-| sql-to-business-logic | ✓ | ✓ | ✓ |
-| analysis-assumptions-log | ✓ | ✓ | ✓ |
+| analysis-documentation | ✓ | ✓ | ✓ |
+| data-dictionary | ✓ | ✓ | ✓ |
 | metric-reconciliation | ✓ | ✓ | ✓ |
-| schema-mapper | ✓ | ✓ | ✓ |
 
 ### 03-data-analysis-investigation/ — 7 skills
 | Skill | scripts | references | assets |
@@ -57,41 +54,37 @@ Every skill lives inside its category folder. Most skills follow this full layou
 | ab-test-analysis | ✓ | ✓ | ✓ |
 | business-metrics-calculator | ✓ | ✓ | ✓ |
 
-### 04-data-storytelling-visualization/ — 5 skills
+### 04-data-storytelling-visualization/ — 4 skills
 | Skill | scripts | references | assets |
 |-------|:-------:|:----------:|:------:|
-| insight-synthesis | — | ✓ | ✓ |
+| data-storytelling | — | ✓ | ✓ |
 | visualization-builder | ✓ | ✓ | ✓ |
-| executive-summary-generator | — | ✓ | ✓ |
+| executive-summary | ✓ | ✓ | ✓ |
 | dashboard-specification | — | ✓ | ✓ |
-| data-narrative-builder | — | ✓ | ✓ |
 
-### 05-stakeholder-communication/ — 5 skills
+### 05-stakeholder-communication/ — 4 skills
 | Skill | scripts | references | assets |
 |-------|:-------:|:----------:|:------:|
-| technical-to-business-translator | ✓ | ✓ | ✓ |
 | stakeholder-requirements-gathering | — | ✓ | ✓ |
-| analysis-qa-checklist | ✓ | ✓ | ✓ |
-| methodology-explainer | — | ✓ | ✓ |
+| analysis-qa | ✓ | ✓ | ✓ |
+| explain-methodology | ✓ | ✓ | ✓ |
 | impact-quantification | ✓ | ✓ | ✓ |
 
-### 06-workflow-optimization/ — 4 skills
+### 06-workflow-optimization/ — 2 skills
 | Skill | scripts | references | assets |
 |-------|:-------:|:----------:|:------:|
 | analysis-planning | — | ✓ | ✓ |
 | context-packager | ✓ | ✓ | ✓ |
-| peer-review-template | — | ✓ | ✓ |
-| analysis-retrospective | — | ✓ | ✓ |
 
 ## Summary Statistics
 
 | | Count |
 |-|------:|
-| Total skills | 31 |
+| Total skills | 24 |
 | Categories | 6 |
-| Skills with scripts | 21 |
-| Skills with references | 31 |
-| Skills with assets | 31 |
+| Skills with scripts | 20 |
+| Skills with references | 24 |
+| Skills with assets | 24 |
 
 ## Adding Company-Specific Content
 

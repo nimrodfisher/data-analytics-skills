@@ -164,8 +164,8 @@ For complex analyses:
 ```
 1. programmatic-eda (understand the data)
 2. cohort-analysis (analyze retention patterns)
-3. insight-synthesis (extract key findings)
-4. executive-summary-generator (create presentation)
+3. data-storytelling (extract key findings)
+4. executive-summary (create presentation)
 ```
 
 Each skill builds on the previous one's output.
@@ -204,13 +204,13 @@ Don't skip these - they improve quality!
 3. Use business-metrics-calculator for KPIs
 4. Use time-series-analysis to spot anomalies
 5. Use root-cause-investigation if issues found
-6. Use executive-summary-generator for stakeholder update
+6. Use executive-summary for stakeholder update
 ```
 
 ### Pattern: New Dataset Investigation
 ```
 1. Use programmatic-eda for initial profiling
-2. Use schema-mapper if database is unfamiliar
+2. Use data-dictionary if database is unfamiliar
 3. Use semantic-model-builder to document findings
 4. Build analysis using appropriate skills
 ```
@@ -220,8 +220,8 @@ Don't skip these - they improve quality!
 1. Use stakeholder-requirements-gathering to clarify ask
 2. Use analysis-planning to break down the work
 3. Execute analysis with relevant skills
-4. Use methodology-explainer to document approach
-5. Use analysis-qa-checklist before delivery
+4. Use explain-methodology to document approach
+5. Use analysis-qa before delivery
 ```
 
 ## 🆘 Troubleshooting
@@ -261,7 +261,7 @@ Claude: [provides summary first, waits for direction]
 ## 📚 Next Steps
 
 ### Explore All Skills
-Browse the [README](README.md) to see all 31 skills across 6 categories, including the visual skill map.
+Browse the [README](README.md) to see all 24 skills across 6 categories, including the visual skill map.
 
 ---
 

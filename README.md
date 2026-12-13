@@ -2,13 +2,13 @@
 
 # Data Analytics Skills for Claude & Codex
 
-**31 portable AI-powered skills that turn Claude or Codex into a hands-on analytics partner**
+**24 portable AI-powered skills that turn Claude or Codex into a hands-on analytics partner**
 
 *No setup required · Works for any company or industry*
 
 <br>
 
-[![](https://img.shields.io/badge/31_Skills-4a9eed?style=for-the-badge)](./README.md#-skill-categories)&nbsp;
+[![](https://img.shields.io/badge/24_Skills-4a9eed?style=for-the-badge)](./README.md#-skill-categories)&nbsp;
 [![](https://img.shields.io/badge/6_Categories-8b5cf6?style=for-the-badge)](./README.md#-skill-categories)&nbsp;
 [![](https://img.shields.io/badge/Zero_Setup-22c55e?style=for-the-badge)](./README.md#-quick-start)&nbsp;
 [![](https://img.shields.io/badge/Any_Industry-f59e0b?style=for-the-badge)](./README.md#why-these-skills-are-different)
@@ -64,7 +64,7 @@ Each skill asks targeted questions to gather exactly what it needs, then execute
 </details>
 
 <details>
-<summary><b>📝 02 &nbsp;·&nbsp; Documentation & Knowledge</b> &nbsp;&nbsp; <code>7 skills</code></summary>
+<summary><b>📝 02 &nbsp;·&nbsp; Documentation & Knowledge</b> &nbsp;&nbsp; <code>4 skills</code></summary>
 <br>
 
 *Build reusable context so you never explain the same thing twice.*
@@ -72,12 +72,9 @@ Each skill asks targeted questions to gather exactly what it needs, then execute
 | Skill | What it does |
 |-------|-------------|
 | **[semantic-model-builder](02-documentation-knowledge/semantic-model-builder/)** | Create a shared semantic layer for key metrics and dimensions |
-| **[analysis-documentation](02-documentation-knowledge/analysis-documentation/)** | Document findings with reproducible methodology |
-| **[data-catalog-entry](02-documentation-knowledge/data-catalog-entry/)** | Standardized metadata and descriptions for data assets |
-| **[sql-to-business-logic](02-documentation-knowledge/sql-to-business-logic/)** | Translate complex SQL into plain business language |
-| **[analysis-assumptions-log](02-documentation-knowledge/analysis-assumptions-log/)** | Track every assumption and decision in an analysis |
+| **[analysis-documentation](02-documentation-knowledge/analysis-documentation/)** | Assumptions log, reproducible write-up, and retrospective |
+| **[data-dictionary](02-documentation-knowledge/data-dictionary/)** | Table/column documentation and source-to-target schema mapping |
 | **[metric-reconciliation](02-documentation-knowledge/metric-reconciliation/)** | Trace and resolve discrepancies when metric sources disagree |
-| **[schema-mapper](02-documentation-knowledge/schema-mapper/)** | Column-level mapping between source and target schemas |
 
 </details>
 
@@ -100,39 +97,37 @@ Each skill asks targeted questions to gather exactly what it needs, then execute
 </details>
 
 <details>
-<summary><b>🎨 04 &nbsp;·&nbsp; Data Storytelling & Visualization</b> &nbsp;&nbsp; <code>5 skills</code></summary>
+<summary><b>🎨 04 &nbsp;·&nbsp; Data Storytelling & Visualization</b> &nbsp;&nbsp; <code>4 skills</code></summary>
 <br>
 
 *Turn raw findings into insights that drive decisions.*
 
 | Skill | What it does |
 |-------|-------------|
-| **[insight-synthesis](04-data-storytelling-visualization/insight-synthesis/)** | Structure analysis outputs into clear business insights |
+| **[data-storytelling](04-data-storytelling-visualization/data-storytelling/)** | Prioritize findings into insights and build a story that drives a decision |
 | **[visualization-builder](04-data-storytelling-visualization/visualization-builder/)** | Chart type selection, design guidance, and spec generation |
-| **[executive-summary-generator](04-data-storytelling-visualization/executive-summary-generator/)** | Concise executive-ready summaries of complex analysis |
+| **[executive-summary](04-data-storytelling-visualization/executive-summary/)** | Decision-ready summaries in plain, jargon-free business language |
 | **[dashboard-specification](04-data-storytelling-visualization/dashboard-specification/)** | Full dashboard requirements with metrics and layout |
-| **[data-narrative-builder](04-data-storytelling-visualization/data-narrative-builder/)** | Craft a compelling story arc from analytical findings |
 
 </details>
 
 <details>
-<summary><b>🤝 05 &nbsp;·&nbsp; Stakeholder Communication</b> &nbsp;&nbsp; <code>5 skills</code></summary>
+<summary><b>🤝 05 &nbsp;·&nbsp; Stakeholder Communication</b> &nbsp;&nbsp; <code>4 skills</code></summary>
 <br>
 
 *Bridge the gap between technical depth and business understanding.*
 
 | Skill | What it does |
 |-------|-------------|
-| **[technical-to-business-translator](05-stakeholder-communication/technical-to-business-translator/)** | Reframe technical findings for a business audience |
 | **[stakeholder-requirements-gathering](05-stakeholder-communication/stakeholder-requirements-gathering/)** | Structured elicitation to clarify what stakeholders actually need |
-| **[analysis-qa-checklist](05-stakeholder-communication/analysis-qa-checklist/)** | Pre-delivery quality gate before sharing results |
-| **[methodology-explainer](05-stakeholder-communication/methodology-explainer/)** | Explain analysis approach to any audience level |
+| **[analysis-qa](05-stakeholder-communication/analysis-qa/)** | Pre-delivery QA of your own work or structured peer review |
+| **[explain-methodology](05-stakeholder-communication/explain-methodology/)** | Explain a method or a SQL query in plain language |
 | **[impact-quantification](05-stakeholder-communication/impact-quantification/)** | Estimate and frame the business impact of findings |
 
 </details>
 
 <details>
-<summary><b>⚙️ 06 &nbsp;·&nbsp; Workflow Optimization</b> &nbsp;&nbsp; <code>4 skills</code></summary>
+<summary><b>⚙️ 06 &nbsp;·&nbsp; Workflow Optimization</b> &nbsp;&nbsp; <code>2 skills</code></summary>
 <br>
 
 *Work smarter across every project.*
@@ -141,8 +136,6 @@ Each skill asks targeted questions to gather exactly what it needs, then execute
 |-------|-------------|
 | **[analysis-planning](06-workflow-optimization/analysis-planning/)** | Structure the approach before diving in |
 | **[context-packager](06-workflow-optimization/context-packager/)** | Package context efficiently for AI-assisted analysis |
-| **[peer-review-template](06-workflow-optimization/peer-review-template/)** | Structured peer review checklist for analytical work |
-| **[analysis-retrospective](06-workflow-optimization/analysis-retrospective/)** | Post-analysis learning and process improvement |
 
 </details>
 
@@ -199,12 +192,12 @@ Agent:  [runs structured investigation with hypothesis testing]
 | You need to... | Start here |
 |---------------|-----------|
 | Explore an unfamiliar dataset | `programmatic-eda` → `data-quality-audit` |
-| Write or review SQL | `query-validation` + `schema-mapper` |
+| Write or review SQL | `query-validation` + `data-dictionary` |
 | Understand a metric drop/spike | `root-cause-investigation` |
 | Analyze experiment results | `ab-test-analysis` |
 | Build a dashboard | `dashboard-specification` + `visualization-builder` |
-| Present to leadership | `executive-summary-generator` + `insight-synthesis` |
-| Document your methodology | `analysis-documentation` + `analysis-assumptions-log` |
+| Present to leadership | `data-storytelling` + `executive-summary` |
+| Document your methodology | `analysis-documentation` + `explain-methodology` |
 | Start a complex analysis | `analysis-planning` first, always |
 
 ---

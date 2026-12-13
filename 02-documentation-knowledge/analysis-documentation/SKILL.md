@@ -1,32 +1,44 @@
 ---
 name: analysis-documentation
-description: Structured, reproducible analysis documentation. Use when documenting analysis findings, creating analysis notebooks, ensuring reproducibility, or building analysis archives for future reference.
+description: Document an analysis end to end, from the assumptions log while working, to a reproducible write-up when done, to a retrospective afterwards. Use when finalizing or handing off an analysis, archiving recurring work, tracking analytical assumptions and decisions for audit, or capturing lessons learned after a project.
 ---
 
 # Analysis Documentation
 
-# When to use
-- Finalising an analysis before sharing it with stakeholders
-- Handing off an analysis to another team member or to a future self
-- Archiving recurring analyses so they can be run again consistently
-- Preparing for peer review or a formal audit
-- Converting an exploratory notebook into a reference document
+Covers the full life of an analysis. Use the part that fits the moment:
 
-# Process
-1. **Confirm audience and scope** — determine whether the primary reader is technical (data team), business (stakeholders), or both. For mixed audiences, use a tiered structure. See `references/audience_depth_guide.md` for calibration.
-2. **Write the business context section** — state the business question, the stakeholders who requested the analysis, the decisions it informs, and the success criteria.
-3. **Document data sources** — for each source, record the table or file, date range, row count, key columns, and any known quality issues or exclusions applied.
-4. **Write the methodology section** — describe the analytical approach, tools and library versions, key assumptions, and important decisions made (and alternatives considered). Reference the assumptions log if one exists.
-5. **Record results** — include key metrics and statistics, embed or link visualisations with descriptive captions, and present findings in order of importance.
-6. **Write the insights, recommendations, and reproducibility section** — connect each finding to a business implication and a next action. Document the steps required to reproduce the analysis (data access, environment, execution order). Use `assets/analysis_doc_template.md` as the structure.
+| Moment | Part | Artifact |
+|---|---|---|
+| While working | Assumptions log | `assets/assumptions_log_template.md` |
+| When done | Analysis write-up | `assets/analysis_doc_template.md` |
+| After delivery | Retrospective | `assets/retrospective_template.md` |
 
-# Inputs the skill needs
-- Final code (SQL, Python, notebook) and outputs (charts, tables)
-- Business question and stakeholder context
-- Key findings and recommendations already identified
-- Data source details (tables, date ranges, sample sizes)
-- Library and tool versions used
+## When to use
+- Starting an analysis with real scope, method, or data-quality choices (log assumptions)
+- Finalizing, handing off, or archiving an analysis so it can be rerun
+- Preparing for peer review, audit, or a regulated environment
+- After a project ends, or goes wrong, to capture what to repeat or fix
 
-# Output
-- `assets/analysis_doc_template.md` — completed analysis document covering context, data, methodology, results, and reproducibility
-- Linked or embedded visualisations and code references
+## Process
+1. **Log assumptions as you go**: start a log with `scripts/assumptions_tracker.py`. Record data, business-logic, and statistical assumptions, each with rationale and confidence (H/M/L). See `references/assumption_categories.md`. Run `scripts/assumptions_tracker.py --report` to list high-impact, low-confidence assumptions that need validating.
+2. **Calibrate the write-up to the reader**: technical, business, or both (tiered). See `references/audience_depth_guide.md`.
+3. **Write context and data**: the business question, who asked, the decision it informs. For each source: table, date range, row count, filters, known issues.
+4. **Write method and results**: the approach, tool versions, key decisions and alternatives (link the assumptions log), then results in order of importance with captioned visuals.
+5. **Make it reproducible**: data access, environment, execution order. Someone else should be able to rerun it. Assemble in `assets/analysis_doc_template.md`.
+6. **Run a retrospective (larger projects)**: within a week of delivery, time-boxed. Use `references/retro_frameworks.md` (Start/Stop/Continue or 4Ls) and compare plan vs. actual. Apply 5-whys to problems. Fill `assets/retrospective_template.md`.
+7. **Keep reusable learnings**: decide where each learning lives (template, checklist, team norm) via `references/learning_capture.md`, and log it in `assets/learnings_log_template.md`.
+
+## Inputs the skill needs
+- Required: business question and the decision it informs
+- Required: final code (SQL/Python/notebook) and outputs
+- Optional: data source details, methodological choices, stakeholder-defined rules, original plan (for the retro)
+
+## Output
+- Assumptions log (JSON + `assumptions_log_template.md`) with critical assumptions flagged
+- Analysis document covering context, data, method, results, and reproducibility
+- Retrospective with action owners, plus learnings-log entries
+
+## Common traps
+- Writing assumptions down after the fact. Log them when the choice is made.
+- Documentation that explains what was done but not why alternatives were rejected
+- "Reproducible" docs that rely on a local file path or an undocumented filter
