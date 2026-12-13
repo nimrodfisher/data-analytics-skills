@@ -1,33 +1,39 @@
 ---
 name: time-series-analysis
-description: Temporal pattern detection and forecasting. Use when analyzing trends over time, detecting seasonality, identifying anomalies in time series, or building simple forecasting models for planning.
+description: Analyze a metric over time for trend, seasonality, anomalies, growth rates, and a simple forecast with uncertainty. Use when asked whether a trend is real or seasonal, for YoY growth adjusted for seasonality, spotting spikes and dips, building a baseline forecast for planning, or a "what would have happened" counterfactual.
 ---
 
 # Time Series Analysis
 
-# When to use
-- Building a forecast for operational planning (staffing, inventory, infrastructure capacity)
-- Identifying whether a trend is genuine or driven by seasonality
-- Detecting anomalies in a metric stream (traffic spikes, revenue dips, error rate surges)
-- Providing a "what would have happened" baseline for measuring initiative impact
-- Presenting year-over-year growth in a way that accounts for seasonal patterns
+Separate trend from seasonality from noise before telling anyone a metric is "growing".
 
-# Process
-1. **Load and inspect the time series** — confirm regular intervals (fill gaps if needed), check for obvious data quality issues (negative values, zeros in non-zero series), and identify the natural granularity (daily, weekly, monthly).
-2. **Test for stationarity** — run an ADF test. If non-stationary (trend or seasonality present), note this — it informs decomposition and model choice rather than blocking analysis. See `references/ts_patterns_guide.md`.
-3. **Decompose into components** — separate the time series into trend, seasonal, and residual using additive or multiplicative decomposition. Measure the strength of each component (0–1). Strong seasonality (>0.6) means raw values are misleading without seasonal adjustment.
-4. **Detect anomalies** — flag points more than 3 standard deviations from the rolling median. Investigate the top 5 anomalies against the event log (product releases, campaigns, incidents). Use `scripts/ts_analyzer.py --detect-anomalies`.
-5. **Fit a forecast model** — fit an ARIMA model (or simpler moving average if data is short). Validate on a held-out 20% test set and report MAPE. Generate point estimates and 95% confidence intervals for the forecast horizon.
-6. **Produce the analysis report** — summarise trend direction and strength, seasonal patterns and their business implications, anomaly findings, and the forecast with uncertainty. Use `assets/ts_report_template.md`.
+## When to use
+- Is the trend real, or just seasonality?
+- Detecting anomalies in a metric stream
+- A baseline forecast for planning (staffing, inventory, targets)
+- A counterfactual baseline to measure an initiative's impact
+- Presenting growth that accounts for seasonal patterns
 
-# Inputs the skill needs
-- Time series data: date column + one numeric metric column, minimum 2 full seasonal cycles
-- Granularity of the data (daily, weekly, monthly)
-- Forecast horizon required (days, weeks, months ahead)
-- Event log or change log for anomaly investigation
-- Business context: what drives this metric, known seasonal patterns
+## Process
+1. **Inspect the series**: regular intervals (fill gaps explicitly), the right granularity, and no partial last period or obvious data errors.
+2. **Trend, growth, anomalies**: `scripts/ts_analyzer.py --csv data.csv --date-col date --metric-col value --freq weekly --window 4` reports period growth, linear trend, rolling average, and z-score anomalies. Investigate the top anomalies against the event log.
+3. **Seasonality**: compare same-period values (YoY, same weekday) and decompose into trend, seasonal, and residual (`seasonal_decompose` in statsmodels if available, or rolling means by season). Strong seasonality makes raw period-over-period comparisons misleading. See `references/ts_patterns_guide.md`.
+4. **Forecast (if needed)**: start simple. Seasonal naive (same period last year × trend) or moving average. Use exponential smoothing or ARIMA only if you have ≥ 2 full seasonal cycles and they beat the naive baseline. Backtest on a holdout and report MAPE.
+5. **Quantify uncertainty**: always show a range (prediction interval or backtest error band), never a single line.
+6. **Report**: `assets/ts_report_template.md` with trend, seasonality, anomalies and explanations, forecast with range, and implications.
 
-# Output
-- `scripts/ts_analyzer.py` — decomposes, detects anomalies, and fits an ARIMA forecast; outputs charts and CSV
-- `references/ts_patterns_guide.md` — stationarity, seasonality types, model selection guide, and common pitfalls
-- `assets/ts_report_template.md` — report template: characteristics, decomposition summary, anomaly list, forecast table, insights
+## Inputs the skill needs
+- Required: date column and one numeric metric (≥ 2 seasonal cycles for seasonality or forecasting)
+- Required: granularity and, if forecasting, the horizon
+- Optional: event log (releases, campaigns, outages, holidays), known drivers
+
+## Output
+- Trend and growth summary, anomaly list with likely causes
+- Seasonality assessment
+- Forecast table with ranges and backtest accuracy (if requested)
+
+## Common traps
+- Calling a seasonal upswing "growth"
+- Complex models that don't beat seasonal naive
+- Single-number forecasts without a range
+- Holidays and calendar shifts (Easter, Black Friday, week 53) misread as anomalies

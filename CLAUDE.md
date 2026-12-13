@@ -59,17 +59,26 @@ python 03-data-analysis-investigation/ab-test-analysis/scripts/ab_test_analyzer.
 
 ```markdown
 ---
-name: skill-name
-description: One-line description
+name: skill-name            # must equal the directory name
+description: What it does + when to use it, with the phrases a user would actually say ("why did X drop?", "is this significant?"). This is what makes the skill trigger.
 ---
+
+# Skill Title
+
+One or two lines: what problem this solves.
 
 ## When to use
 ## Process
 ## Inputs the skill needs
 ## Output
+## Common traps
 ```
 
-The Process section uses numbered steps (typically 6–7). All four sections are mandatory.
+- The four core sections are mandatory (checked by the validator); `## Common traps` is the house standard.
+- Process: 6–7 numbered steps, each naming the exact script command or reference file it uses.
+- Keep SKILL.md under ~50 lines; put depth in `references/` (one level deep, linked directly from SKILL.md).
+- Only describe what scripts actually do. Every referenced file and CLI flag must exist.
+- Point to sibling skills by name in backticks (e.g. `metric-movement-explainer`) for hand-offs.
 
 ### Python scripts
 
@@ -92,4 +101,4 @@ The Process section uses numbered steps (typically 6–7). All four sections are
 
 ## Exemplar skill
 
-`01-data-quality-validation/programmatic-eda/` is the most complete skill — read it first to understand the expected depth and structure for scripts, references, and assets.
+`03-data-analysis-investigation/metric-movement-explainer/` and `01-data-quality-validation/sql-review/` show the current standard: trigger-rich description, script-backed process, focused references, and common traps.

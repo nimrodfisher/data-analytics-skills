@@ -17,8 +17,8 @@ import pandas as pd
 
 FREQ_MAP = {
     "daily": "D",
-    "weekly": "W-MON",
-    "monthly": "MS",
+    "weekly": "W-SUN",   # Period ending Sunday -> week starts Monday
+    "monthly": "M",
 }
 
 
