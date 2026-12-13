@@ -1,34 +1,40 @@
 ---
 name: ab-test-analysis
-description: Rigorous A/B test statistical analysis. Use when analyzing experiment results, calculating statistical significance, checking for sample ratio mismatch, or validating test design before launch.
+description: Analyze A/B test results with a sample ratio mismatch (SRM) check, conversion rates, lift, confidence intervals, significance, and guardrails, ending in a ship / no-ship / extend recommendation. Use when an experiment has finished, results look promising but uncertain, a test result is disputed, or someone asks "did the variant win?" or "is this significant?"
 ---
 
 # A/B Test Analysis
 
-# When to use
-- An experiment has finished and the team needs a ship / no-ship recommendation
-- Results look directionally positive but the team is unsure if they're statistically significant
-- A test has been running for weeks without a clear winner and someone needs to decide whether to continue
-- A new experiment needs sample-size planning before launch
+Turns experiment data into a defensible decision. To plan a test before launch (sample size, MDE, duration), use `experiment-design`.
+
+## When to use
+- An experiment ended and needs a ship / no-ship call
+- Results look positive but you're unsure they're significant
+- A test is running long without a clear winner
 - Results are disputed and need a rigorous, documented analysis
 
-# Process
-1. **Confirm test design** — verify the hypothesis, the control and treatment definitions, the randomisation unit (user/session/device), the primary metric, any guardrail metrics, and the target split ratio.
-2. **Check for sample ratio mismatch (SRM)** — run a chi-square test on the actual vs. expected split. If SRM is detected, stop and investigate the randomisation pipeline before interpreting results. Use `scripts/ab_test_analyzer.py --check-srm`.
-3. **Calculate per-variant metrics** — compute the rate (or mean) and 95% confidence interval for the primary metric in each variant. Document absolute and relative difference.
-4. **Run the significance test** — execute a two-proportion z-test (for rates) or Welch's t-test (for means). Record z-score, p-value, and 95% CI for the effect. Use `references/statistical_tests_reference.md` if unsure which test applies.
-5. **Check guardrail metrics** — run the same significance test for each guardrail metric. A significant degradation on any guardrail is a blocker regardless of primary metric results.
-6. **Produce the recommendation** — synthesise SRM result, power, significance, and guardrail checks into a clear ship / no-ship / extend decision. Quantify the expected business impact if shipped. Record in `assets/ab_test_report_template.md`.
+## Process
+1. **Confirm the design**: hypothesis, variants, randomization unit, primary metric, guardrails, planned split and duration. Analyze against the pre-registered plan, not what looks good now.
+2. **Run the analysis**: `scripts/ab_test_analyzer.py --control-n 5000 --control-conv 480 --treatment-n 5100 --treatment-conv 530 [--split 0.5 --alpha 0.05]` checks **SRM** (chi-square on allocation), per-variant rates, absolute and relative lift, 95% CI, z-test, and p-value for binary metrics. **If SRM fails (p < 0.01), stop**: the assignment is broken and results are invalid. See `references/ab_test_design_guide.md`.
+3. **Continuous metrics** (revenue, AOV): use Welch's t-test on per-user values, or bootstrap for skewed data. For ratio metrics where the analysis unit ≠ the randomization unit, use the delta method.
+4. **Guardrails**: run the same test per guardrail. A significant degradation blocks shipping, whatever the primary result.
+5. **Validity checks**: effect over time (novelty decay?), full weeks covered, no peeking-based stopping, pre-registered segments only (post-hoc segment wins are hypotheses).
+6. **Recommend and quantify**: ship / don't ship / extend, with expected annual impact as a range (`impact-quantification`). Fill `assets/ab_test_report_template.md`.
 
-# Inputs the skill needs
-- Test plan or hypothesis document (variant definitions, randomisation unit, primary metric)
-- Data with at minimum: user_id, variant assignment, primary metric outcome
-- Optional: guardrail metric values per user, daily aggregate data for temporal validity checks
-- Target split ratio (e.g., 50/50)
-- Minimum detectable effect or business threshold for "worth shipping"
+## Inputs the skill needs
+- Required: per-variant sample sizes and outcomes (or user-level data)
+- Required: the test plan (primary metric, guardrails, planned split)
+- Optional: daily data for effect-over-time, value per conversion, business threshold for "worth shipping"
 
-# Output
-- `scripts/ab_test_analyzer.py` — runs SRM check, significance test, power analysis, and guardrail checks from a CSV or summary stats input
-- `references/statistical_tests_reference.md` — which test to use and when
-- `references/ab_test_design_guide.md` — SRM causes, power planning, peeking and multiple testing
-- `assets/ab_test_report_template.md` — structured report: design, results, checks, recommendation, expected impact
+## Output
+- SRM result, per-variant metrics, lift with CI, p-value
+- Guardrail table
+- Decision with rationale and expected impact range
+- Experiment report
+
+## Common traps
+- Interpreting results despite an SRM failure
+- Stopping when p first dips below 0.05 (peeking)
+- Declaring a win on a post-hoc segment
+- Reporting relative lift without the absolute numbers and CI
+- "Not significant" read as "no effect" when the test was underpowered

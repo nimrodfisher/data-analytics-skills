@@ -1,31 +1,40 @@
 ---
 name: data-quality-audit
-description: Comprehensive data quality assessment against business rules, schema constraints, and freshness expectations. Activate when validating data pipeline outputs before production use, auditing a dataset against defined business rules, or producing a quality scorecard for a data asset.
+description: Formal data quality audit and scorecard covering completeness, duplicates, referential integrity, business-rule validity, and freshness, with severity ratings and a shareable report. Use when validating a pipeline load, onboarding a new data source, investigating "wrong totals" or stale data complaints, or producing a data quality scorecard for governance.
 ---
 
-# When to use
-- A data pipeline has just loaded new data and needs validation before downstream reports consume it
-- A stakeholder has flagged data quality concerns (wrong totals, unexpected nulls, stale data)
-- You need to produce a formal data quality scorecard for a data asset as part of a data governance process
-- You are onboarding a new data source and need to understand its quality profile before building on it
+# Data Quality Audit
 
-# Process
-1. **Null and completeness audit** — run `scripts/null_counter.py` for a column-by-column null profile. Flag columns above acceptable thresholds for the business context.
-2. **Duplicate detection** — run `scripts/duplicate_finder.py` to identify full-row and key-level duplicates. Determine if duplicates are intentional (versioning) or errors (pipeline fan-out).
-3. **Referential integrity check** — run `scripts/referential_integrity.py` to validate that foreign key values in child tables exist in parent tables. Report orphan rate per relationship.
-4. **Value range validation** — run `scripts/value_range_validator.py` with business rules defined in `references/business_rule_patterns.md`. Flag values outside acceptable ranges.
-5. **Freshness check** — run `scripts/freshness_check.py` to verify the dataset is up to date — compare the latest record timestamp against the expected lag for this pipeline.
-6. **Score and classify findings** — map each finding to a quality dimension using `references/quality_dimensions.md`. Assign severity (CRITICAL / HIGH / MEDIUM / LOW).
-7. **Produce deliverables** — fill `assets/audit_report_template.html` for a shareable report; fill `assets/quality_rubric.md` for a concise scorecard.
+Answers "can we trust this data for reporting?" with scored, evidence-backed checks. For a first look at an unfamiliar dataset, start with `programmatic-eda`.
 
-# Inputs the skill needs
-- Required: dataset (CSV / Parquet / database table reference)
-- Required: schema relationships — which columns are primary keys, which are foreign keys to which tables
-- Required: business rules — acceptable value ranges, expected value sets, freshness SLA
-- Optional: acceptable error rates — at what threshold does a failure become CRITICAL vs. HIGH
-- Optional: pipeline schedule — to assess freshness relative to expected update frequency
+## When to use
+- New data was loaded and must be validated before reports consume it
+- A stakeholder flagged wrong totals, unexpected nulls, or stale numbers
+- Onboarding a new source before building on it
+- A governance process needs a formal quality scorecard
 
-# Output
-- `assets/audit_report_template.html` (filled) — full quality report, shareable with stakeholders
-- `assets/quality_rubric.md` (filled) — one-page quality scorecard with dimension scores
-- Script console output — per-check pass/fail counts for each validation script
+## Process
+1. **Completeness**: `scripts/null_counter.py` for a per-column null profile against thresholds for the business context.
+2. **Duplicates**: `scripts/duplicate_finder.py` for full-row and key-level duplicates. Decide whether they are intentional (versioning, SCD) or errors (pipeline fan-out, retries).
+3. **Referential integrity**: `scripts/referential_integrity.py` for the orphan rate per foreign-key relationship. Orphans silently disappear in inner joins.
+4. **Validity**: `scripts/value_range_validator.py` against business rules (ranges, allowed values, formats) from `references/business_rule_patterns.md`.
+5. **Freshness**: `scripts/freshness_check.py` compares the latest timestamp to the expected lag or SLA. Also check that the latest period is complete.
+6. **Score**: map each finding to a dimension in `references/quality_dimensions.md` and rate it CRITICAL / HIGH / MEDIUM / LOW by downstream impact (which reports and decisions break).
+7. **Report**: `assets/audit_report_template.html` (shareable) and `assets/quality_rubric.md` (one-page scorecard). Add recurring checks as dbt tests or pipeline assertions.
+
+## Inputs the skill needs
+- Required: dataset or table(s)
+- Required: keys and relationships (PKs, FKs)
+- Required: business rules (valid ranges, value sets, freshness SLA)
+- Optional: severity thresholds, pipeline schedule, list of downstream consumers
+
+## Output
+- HTML audit report and one-page quality scorecard
+- Per-check pass/fail with counts and examples of failing rows
+- Recommended fixes and checks to automate
+
+## Common traps
+- Reporting null counts without saying which reports they break
+- Calling expected duplicates (history tables) errors, or the reverse
+- Checking freshness of the max timestamp but not completeness of the latest day
+- A one-off audit with no automated test added afterward

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A library of 31 reusable analytical skill definitions for Claude, organized into 6 categories. Skills are Markdown-based instruction sets with optional Python utilities. This is a documentation + reference library, not a deployable application.
+A library of 26 reusable analytical skill definitions for Claude, organized into 6 categories. Skills are Markdown-based instruction sets with optional Python utilities. This is a documentation + reference library, not a deployable application.
 
 ## Validation
 
@@ -12,7 +12,7 @@ A library of 31 reusable analytical skill definitions for Claude, organized into
 python validate_skills.py
 ```
 
-Checks every skill directory for: presence of `SKILL.md`, valid YAML frontmatter (`name:`, `description:`), and required sections (`## When to use`, `## Process`, `## Inputs the skill needs`, `## Output`). Run after adding or modifying any `SKILL.md`.
+Errors on: missing `SKILL.md` or frontmatter, `name` not equal to the folder, description empty or over 1024 chars, missing core sections (`## When to use`, `## Process`, `## Inputs the skill needs`, `## Output`), referenced `scripts/`/`references/`/`assets/` files that don't exist, and `--flags` shown next to a script that the script doesn't define. Warns on missing `## Common traps`, thin descriptions, and SKILL.md over 80 lines (`--strict` fails on warnings). CI runs it via `.github/workflows/validate.yml`. Run it after adding or changing any `SKILL.md`.
 
 ## Running Python utility scripts
 
@@ -35,23 +35,41 @@ python 03-data-analysis-investigation/ab-test-analysis/scripts/ab_test_analyzer.
 └── assets/           # Optional. Output templates (Markdown, YAML, HTML)
 ```
 
+### Claude Code plugin
+
+The repo root is also a Claude Code plugin (`data-analytics`) and its own marketplace (`nimrodfisher`):
+
+```
+.claude-plugin/plugin.json       # manifest; "skills" lists the six NN-category folders
+.claude-plugin/marketplace.json  # /plugin marketplace add nimrodfisher/data-analytics-skills
+commands/                        # workflow slash commands (/data-analytics:why-did-it-move, ...)
+agents/analysis-reviewer.md      # independent reviewer subagent
+output-styles/analyst.md         # answer-first, SQL receipt, confidence
+hooks/hooks.json                 # PreToolUse SQL guardrail + SessionStart data-context check
+hooks/sql_guard.py               # reuses sql-review/scripts/sql_lint.py; fail-open
+```
+
+- Validate with `claude plugin validate .` after changing any of these (and `python validate_skills.py` for skills).
+- A new skill folder inside an existing category is picked up automatically; a new category folder must be added to `skills` in `plugin.json`.
+- Hooks must stay fail-open (always exit 0) and stdlib-only; `sql_lint.py` is imported by the hook, so keep its `lint_sql()` signature stable.
+
 ### Category organization
 
 | # | Category | Skills |
 |---|---|---|
-| 01 | data-quality-validation | programmatic-eda, data-quality-audit, query-validation, schema-mapper, metric-reconciliation |
-| 02 | documentation-knowledge | semantic-model-builder, analysis-documentation, data-catalog-entry, sql-to-business-logic, analysis-assumptions-log |
-| 03 | data-analysis-investigation | cohort-analysis, segmentation-analysis, funnel-analysis, time-series-analysis, root-cause-investigation, ab-test-analysis, business-metrics-calculator |
-| 04 | data-storytelling-visualization | insight-synthesis, visualization-builder, executive-summary-generator, dashboard-specification, data-narrative-builder |
-| 05 | stakeholder-communication | technical-to-business-translator, stakeholder-requirements-gathering, analysis-qa-checklist, methodology-explainer, impact-quantification |
-| 06 | workflow-optimization | analysis-planning, context-packager, peer-review-template, analysis-retrospective |
+| 01 | data-quality-validation | programmatic-eda, data-quality-audit, sql-review |
+| 02 | documentation-knowledge | semantic-model-builder, analysis-documentation, data-dictionary, metric-reconciliation |
+| 03 | data-analysis-investigation | cohort-analysis, segmentation-analysis, funnel-analysis, time-series-analysis, metric-movement-explainer, experiment-design, ab-test-analysis, business-metrics-calculator |
+| 04 | data-storytelling-visualization | data-storytelling, visualization-builder, executive-summary, recurring-report, dashboard-specification |
+| 05 | stakeholder-communication | request-triage, analysis-qa, explain-methodology, impact-quantification |
+| 06 | workflow-optimization | analysis-planning, data-context-setup |
 
 ### Common skill chains
 
 - **New dataset**: `programmatic-eda` → `data-quality-audit` → analysis skills
 - **Metric definition**: `semantic-model-builder` → `analysis-documentation`
-- **Delivering findings**: `insight-synthesis` → `technical-to-business-translator` → `executive-summary-generator`
-- **Any analysis**: `analysis-qa-checklist` + `analysis-assumptions-log` as quality gates
+- **Delivering findings**: `data-storytelling` → `executive-summary`
+- **Any analysis**: `analysis-qa` + `analysis-documentation` (assumptions log) as quality gates
 
 ## Conventions
 
@@ -59,17 +77,26 @@ python 03-data-analysis-investigation/ab-test-analysis/scripts/ab_test_analyzer.
 
 ```markdown
 ---
-name: skill-name
-description: One-line description
+name: skill-name            # must equal the directory name
+description: What it does + when to use it, with the phrases a user would actually say ("why did X drop?", "is this significant?"). This is what makes the skill trigger.
 ---
+
+# Skill Title
+
+One or two lines: what problem this solves.
 
 ## When to use
 ## Process
 ## Inputs the skill needs
 ## Output
+## Common traps
 ```
 
-The Process section uses numbered steps (typically 6–7). All four sections are mandatory.
+- The four core sections are mandatory (checked by the validator); `## Common traps` is the house standard.
+- Process: 6–7 numbered steps, each naming the exact script command or reference file it uses.
+- Keep SKILL.md under ~50 lines; put depth in `references/` (one level deep, linked directly from SKILL.md).
+- Only describe what scripts actually do. Every referenced file and CLI flag must exist.
+- Point to sibling skills by name in backticks (e.g. `metric-movement-explainer`) for hand-offs.
 
 ### Python scripts
 
@@ -92,4 +119,4 @@ The Process section uses numbered steps (typically 6–7). All four sections are
 
 ## Exemplar skill
 
-`01-data-quality-validation/programmatic-eda/` is the most complete skill — read it first to understand the expected depth and structure for scripts, references, and assets.
+`03-data-analysis-investigation/metric-movement-explainer/` and `01-data-quality-validation/sql-review/` show the current standard: trigger-rich description, script-backed process, focused references, and common traps.

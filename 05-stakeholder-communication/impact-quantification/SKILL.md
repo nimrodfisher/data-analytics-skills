@@ -1,31 +1,39 @@
 ---
 name: impact-quantification
-description: Estimate and communicate business impact of insights. Use when sizing opportunities discovered in analysis, calculating ROI of recommended actions, or prioritizing initiatives by potential impact.
+description: Put a defensible number on a finding or recommendation (revenue, cost savings, risk) with low/base/high ranges and documented assumptions. Use when asked "how much is this worth?", for sizing an opportunity, ROI of a recommendation, a business case, prioritizing initiatives by impact, or converting an A/B test lift into annual dollars.
 ---
 
-# When to use
+# Impact Quantification
 
-After an analytical finding surfaces a potential action, change, or opportunity. Use to produce a defensible numeric estimate that stakeholders can act on. Also use when prioritizing a backlog of initiatives — quantified impact is the primary ranking signal.
+An insight without a number is an observation. A number without a range is a guess presented as a fact.
 
-# Process
+## When to use
+- Sizing an opportunity found in an analysis
+- ROI or a business case for a recommendation
+- Ranking a backlog of initiatives by impact
+- Translating an experiment lift into annual revenue
 
-1. **Classify the impact type** — revenue growth, cost reduction, risk reduction, or efficiency gain. Each type has a different formula family (see `references/impact_quantification_framework.md`).
-2. **Gather inputs** — collect baseline metrics, affected population size, expected lift/reduction, time horizon, and confidence level.
-3. **Build the point estimate** — use `scripts/revenue_impact.py` for revenue/growth scenarios or `scripts/cost_savings.py` for cost/efficiency scenarios.
-4. **Add uncertainty bounds** — use `scripts/confidence_interval.py` to produce low/base/high estimates. Never deliver a single number without a range.
-5. **Document assumptions** — fill in `references/assumption_documentation.md` for every input that is estimated rather than directly measured; note the sensitivity of the output to each.
-6. **Package the estimate** — complete `assets/impact_estimate_template.md` with the range, assumptions, confidence, and recommended action; optionally build the full `assets/business_case_template.md` for larger decisions.
+## Process
+1. **Classify the impact**: revenue growth, cost reduction, risk reduction, or efficiency. Each has its own formula family. See `references/impact_quantification_framework.md`.
+2. **Gather inputs**: baseline, affected population, expected change, time horizon. Mark each input as measured or estimated.
+3. **Point estimate**:
+   - Revenue: `scripts/revenue_impact.py --model conversion_lift --baseline-volume 10000 --lift-pct 0.02 --avg-order-value 85 --periods 12` (also `retention_improvement`, `upsell`)
+   - Cost: `scripts/cost_savings.py --model headcount_efficiency --hours-saved 5 --hourly-cost 80 --headcount 20 --periods 12` (also `error_reduction`, `infrastructure`)
+4. **Range**: `scripts/confidence_interval.py --base <estimate> --cv 0.3` (or `--low-mult/--high-mult`). Never deliver one number.
+5. **Assumptions and sensitivity**: document every estimated input using `references/assumption_documentation.md`. Name the input the result is most sensitive to.
+6. **Package**: `assets/impact_estimate_template.md` (range, assumptions, confidence, recommendation) or `assets/business_case_template.md` for larger decisions.
 
-# Inputs the skill needs
+## Inputs the skill needs
+- Required: baseline metric, affected population, expected change, time horizon
+- Optional: confidence per input, costs of the initiative, comparable past results
 
-- Baseline metric value (current state)
-- Affected population or volume
-- Expected change (lift %, absolute, or rate change)
-- Time horizon (monthly / annual)
-- Confidence level in inputs (high / medium / low)
+## Output
+- Low / base / high impact estimate
+- Assumption log with sources and sensitivity
+- Impact estimate or business case document
 
-# Output
-
-- Impact estimate with low/base/high range
-- Assumption log (source and sensitivity for each input)
-- Completed `impact_estimate_template.md` or `business_case_template.md`
+## Common traps
+- Applying a lift to the whole user base when only a segment is affected
+- Ignoring ramp-up time, cannibalization, or decay of the effect
+- Using the A/B point estimate instead of the CI as the range
+- Adding up overlapping initiatives as if their impacts were independent

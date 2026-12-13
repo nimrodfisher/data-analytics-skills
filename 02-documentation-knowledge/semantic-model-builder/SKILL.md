@@ -1,32 +1,38 @@
 ---
 name: semantic-model-builder
-description: Build structured semantic layer documentation for metrics, dimensions, and entities. Activate when you need to define a business metric, document a data model, or create YAML definitions compatible with dbt Semantic Layer or similar frameworks.
+description: Define metrics, dimensions, and entities once as a single source of truth, with YAML following dbt Semantic Layer / MetricFlow conventions plus validation. Use when asked "how is this metric calculated?", when teams report different numbers for the same KPI, when setting up a semantic layer (dbt, Cube, LookML), or when codifying a metric definition so AI and BI tools use it consistently.
 ---
 
-# When to use
-- A stakeholder asks "how is [metric] calculated?" and no canonical definition exists
-- You're setting up dbt Semantic Layer and need YAML metric/dimension/entity definitions
-- Multiple teams are using different SQL queries for the same metric — you need to codify the one true definition
-- You're building a data catalog entry for a core model and need structured metadata
+# Semantic Model Builder
 
-# Process
-1. **Identify the object type** — decide whether you're documenting a metric, a dimension, or an entity. Use the frameworks in `references/metric_definition_framework.md` for metrics and `references/dimension_hierarchy_patterns.md` for dimensions.
-2. **Gather the definition inputs** — collect: calculation logic (SQL or formula), business context, data source(s), grain, edge cases, and known gotchas. Ask the data owner if anything is unclear.
-3. **Generate the YAML template** — run `scripts/metric_template_generator.py` to scaffold the initial YAML structure for the object type. Fill in the generated template.
-4. **Validate the YAML** — run `scripts/model_yaml_validator.py` to check required fields, type constraints, and reference integrity (referenced dimensions exist in the same file).
-5. **Add dbt context** — if this will be deployed to dbt Semantic Layer, consult `references/dbt_semantic_layer_guide.md` for the exact field names and constraints for your dbt version.
-6. **Save final definitions** — save metrics to `assets/metric_definition.yaml`, dimensions to `assets/dimension_definition.yaml`, entities to `assets/entity_definition.yaml`.
+When every analyst (and every AI prompt) re-derives "revenue" from scratch, numbers drift. Define it once, in code.
 
-# Inputs the skill needs
-- Required: the metric name or model name to document
-- Required: calculation logic — SQL snippet, formula, or plain-English steps
-- Required: business context — who uses it, what decision it informs, what a "good" value looks like
-- Optional: data source table(s) and column names
-- Optional: target semantic layer framework (dbt Semantic Layer, Cube.js, LookML, etc.)
-- Optional: existing YAML to validate
+## When to use
+- No canonical definition exists for a metric people argue about
+- Multiple teams use different SQL for the same KPI
+- Setting up the dbt Semantic Layer / MetricFlow, Cube, or LookML
+- Giving AI assistants governed definitions instead of ad-hoc text-to-SQL
 
-# Output
-- `assets/metric_definition.yaml` — filled metric YAML definition(s)
-- `assets/dimension_definition.yaml` — filled dimension YAML definition(s)
-- `assets/entity_definition.yaml` — filled entity YAML definition(s)
-- Validation report from `scripts/model_yaml_validator.py` (inline output)
+## Process
+1. **Pick the object type**: metric, dimension, or entity. Use `references/metric_definition_framework.md` for metrics and `references/dimension_hierarchy_patterns.md` for dimensions.
+2. **Collect the definition**: formula or SQL, grain, source table, time column and time zone, inclusions and exclusions (test accounts, refunds, statuses), owner, and what a good value looks like. Resolve disagreements with the metric owner now, not in YAML review.
+3. **Scaffold**: `scripts/metric_template_generator.py --type metric --name <name>` (also `dimension`, `entity`).
+4. **Fill and validate**: `scripts/model_yaml_validator.py --input <file>.yaml` checks required fields, metric types, dimension references, and leftover placeholders.
+5. **Align with your tool**: field names and constraints in `references/dbt_semantic_layer_guide.md`. Use `assets/metric_definition.yaml` as the reference shape.
+6. **Publish**: save to the project (`assets/metric_definition.yaml`, `dimension_definition.yaml`, `entity_definition.yaml` as templates) and link from `DATA_CONTEXT.md` (see `data-context-setup`) so Claude uses it.
+
+## Inputs the skill needs
+- Required: metric or model name and its calculation logic
+- Required: business context (who uses it, for what decision)
+- Optional: source tables and columns, target framework, existing YAML to validate
+
+## Output
+- Validated YAML for metrics, dimensions, and entities
+- Validation report
+- Plain-language definition for docs and the data context file
+
+## Common traps
+- Defining the formula but not the time column or time zone
+- Leaving inclusions and exclusions implicit (gross vs. net, test accounts)
+- Several "official" definitions with no owner to break ties
+- Ratio metrics defined as averages of row-level ratios instead of sum/sum

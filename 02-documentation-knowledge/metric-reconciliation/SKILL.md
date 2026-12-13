@@ -1,33 +1,39 @@
 ---
 name: metric-reconciliation
-description: Trace and resolve discrepancies when the same metric shows different values in two or more sources. Use before reporting, after pipeline changes, or when stakeholders question a number.
+description: Find out why two sources disagree on the same metric by computing the gap, tracing both computation paths, locating the divergence point, and documenting the resolution. Use when two dashboards, reports, or teams show different numbers for the same KPI, when finance and product numbers don't match, after a pipeline migration, or when a stakeholder asks "which number is right?"
 ---
 
 # Metric Reconciliation
 
-# When to use
+"Why does the dashboard say $1.24M and finance says $1.18M?" Almost always the cause is a definition, timing, or join difference, not a mystery. Trace it step by step.
+
+## When to use
 - Two dashboards or reports show different values for the same KPI
-- A metric changed unexpectedly after a data pipeline update
-- Stakeholders question a number and need an authoritative explanation
-- Preparing to merge or deprecate a legacy reporting source
-- Onboarding analysts to a new data model and validating it against the old one
+- Finance vs. product vs. marketing numbers don't match
+- Validating a new data model or pipeline against the legacy one
+- A metric shifted after a pipeline or schema change
+- Deprecating a reporting source and proving the replacement matches
 
-# Process
-1. **Define the metric and scope** — confirm the exact definition (numerator, denominator, filters, time zone) and the period under investigation. Mismatched definitions are the most common cause of discrepancy.
-2. **Pull values from both sources** — extract the metric values for the same period from each source. Record absolute values, row counts, and the query or calculation path used.
-3. **Compute the gap** — calculate the absolute difference and percentage gap. If the gap is within an agreed tolerance (e.g., ±0.1%), document it as accepted and close. See `references/reconciliation_patterns.md` for tolerance guidelines.
-4. **Trace the computation path** — walk each source's query or pipeline step by step. Common divergence points: different join types, filter order, null handling, date truncation, or deduplication logic.
-5. **Identify the root cause** — classify the cause using `references/metric_discrepancy_guide.md` (definition mismatch, data freshness, aggregation grain, calculation bug). Document the divergence point with a code snippet or query excerpt.
-6. **Resolve and document** — fix the calculation or accept a canonical source, then complete `assets/reconciliation_report_template.md` and share with stakeholders.
+## Process
+1. **Pin both definitions**: numerator, denominator, filters, date column, time zone, currency, and refresh time for each source. Definition mismatch is the most common cause.
+2. **Pull same-period values**: from each source, with row counts and the query or calculation path.
+3. **Compute the gap**: `scripts/reconcile_metrics.py --values A B --metric <name> --tolerance 0.01`, or `--source-a/--source-b` with CSVs. Within the agreed tolerance (see `references/reconciliation_patterns.md`), document it and close.
+4. **Bisect the computation path**: compare the two paths stage by stage (raw rows → filters → joins → dedup → aggregation) until the numbers diverge. Usual suspects: join type, filter order, null handling, date truncation and time zone, dedup logic, late-arriving data, FX rates.
+5. **Classify the root cause**: definition mismatch, timing/freshness, grain/aggregation, or a bug. Quote the diverging code. Use the patterns in `references/reconciliation_patterns.md`.
+6. **Resolve and document**: fix the bug or declare the canonical source and definition, then fill `assets/reconciliation_report_template.md`. Feed the agreed definition into `semantic-model-builder` and add a gotcha to the data context.
 
-# Inputs the skill needs
-- The metric name and business definition (numerator, denominator, any known variants)
-- Access to both sources (queries, dashboard SQL, or raw data)
-- The time period showing the discrepancy
-- Row counts or record-level data to enable line-by-line comparison if needed
-- Any known recent changes to pipelines, schema, or business rules
+## Inputs the skill needs
+- Required: metric name and each source's definition or query
+- Required: the period showing the discrepancy and both values
+- Optional: row-level extracts for line-by-line diff, recent pipeline/schema changes
 
-# Output
-- `assets/reconciliation_report_template.md` — completed report showing source A vs. source B, the gap, root cause, and resolution status
-- A corrected query or pipeline change (if a bug was found)
-- A documented tolerance agreement (if the gap is acceptable)
+## Output
+- Reconciliation report: source A vs. B, gap, divergence point, root cause, resolution
+- Corrected query or pipeline fix (if a bug)
+- Agreed tolerance and canonical definition
+
+## Common traps
+- Comparing totals refreshed at different times
+- Reconciling the aggregate only. Diffing at row level finds the cause faster.
+- "Fixing" the gap with a plug instead of finding the divergence
+- Declaring a winner without updating the definition everywhere it is used

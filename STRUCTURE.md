@@ -4,12 +4,26 @@
 
 ```
 data-analytics-skills/
-├── README.md               # Main documentation with embedded skill map
-├── QUICKSTART.md           # 5-minute getting started guide
-├── STRUCTURE.md            # This file
-├── skill-map.svg           # Visual skill map (rendered inline in README)
-├── validate_skills.py      # Skill structure validation script
-└── .gitignore
+├── README.md                    # Landing page
+├── QUICKSTART.md                # 5-minute getting started guide
+├── STRUCTURE.md                 # This file
+├── CLAUDE.md                    # Contributor guidance for Claude Code
+├── skill-map.svg                # Skill map (rendered in README)
+├── assets/banner.svg            # README banner
+├── validate_skills.py           # Skill structure validation
+├── 01-… 06-…/                   # The 26 skills, by category
+│
+│   Claude Code plugin (data-analytics)
+├── .claude-plugin/
+│   ├── plugin.json              # Manifest; "skills" lists the six category folders
+│   └── marketplace.json         # Lets users run /plugin marketplace add nimrodfisher/data-analytics-skills
+├── commands/                    # 8 workflow commands (/data-analytics:why-did-it-move, ...)
+├── agents/analysis-reviewer.md  # Independent reviewer subagent
+├── output-styles/analyst.md     # Answer-first analyst output style
+└── hooks/
+    ├── hooks.json               # PreToolUse SQL guardrail + SessionStart context check
+    ├── sql_guard.py             # Reuses sql-review/scripts/sql_lint.py; always fail-open
+    └── session_context.py       # Reports whether DATA_CONTEXT.md exists
 ```
 
 ## Skill Structure Pattern
@@ -33,69 +47,64 @@ Every skill lives inside its category folder. Most skills follow this full layou
 |-------|:-------:|:----------:|:------:|
 | programmatic-eda | ✓ | ✓ | ✓ |
 | data-quality-audit | ✓ | ✓ | ✓ |
-| query-validation | ✓ | ✓ | ✓ |
+| sql-review | ✓ | ✓ | ✓ |
 
-### 02-documentation-knowledge/ — 7 skills
+### 02-documentation-knowledge/ — 4 skills
 | Skill | scripts | references | assets |
 |-------|:-------:|:----------:|:------:|
 | semantic-model-builder | ✓ | ✓ | ✓ |
-| analysis-documentation | — | ✓ | ✓ |
-| data-catalog-entry | ✓ | ✓ | ✓ |
-| sql-to-business-logic | ✓ | ✓ | ✓ |
-| analysis-assumptions-log | ✓ | ✓ | ✓ |
+| analysis-documentation | ✓ | ✓ | ✓ |
+| data-dictionary | ✓ | ✓ | ✓ |
 | metric-reconciliation | ✓ | ✓ | ✓ |
-| schema-mapper | ✓ | ✓ | ✓ |
 
-### 03-data-analysis-investigation/ — 7 skills
+### 03-data-analysis-investigation/ — 8 skills
 | Skill | scripts | references | assets |
 |-------|:-------:|:----------:|:------:|
 | cohort-analysis | ✓ | ✓ | ✓ |
 | segmentation-analysis | ✓ | ✓ | ✓ |
 | funnel-analysis | ✓ | ✓ | ✓ |
 | time-series-analysis | ✓ | ✓ | ✓ |
-| root-cause-investigation | ✓ | ✓ | ✓ |
+| metric-movement-explainer | ✓ | ✓ | ✓ |
+| experiment-design | ✓ | ✓ | ✓ |
 | ab-test-analysis | ✓ | ✓ | ✓ |
 | business-metrics-calculator | ✓ | ✓ | ✓ |
 
 ### 04-data-storytelling-visualization/ — 5 skills
 | Skill | scripts | references | assets |
 |-------|:-------:|:----------:|:------:|
-| insight-synthesis | — | ✓ | ✓ |
+| data-storytelling | — | ✓ | ✓ |
 | visualization-builder | ✓ | ✓ | ✓ |
-| executive-summary-generator | — | ✓ | ✓ |
+| executive-summary | ✓ | ✓ | ✓ |
+| recurring-report | ✓ | ✓ | ✓ |
 | dashboard-specification | — | ✓ | ✓ |
-| data-narrative-builder | — | ✓ | ✓ |
 
-### 05-stakeholder-communication/ — 5 skills
+### 05-stakeholder-communication/ — 4 skills
 | Skill | scripts | references | assets |
 |-------|:-------:|:----------:|:------:|
-| technical-to-business-translator | ✓ | ✓ | ✓ |
-| stakeholder-requirements-gathering | — | ✓ | ✓ |
-| analysis-qa-checklist | ✓ | ✓ | ✓ |
-| methodology-explainer | — | ✓ | ✓ |
+| request-triage | — | ✓ | ✓ |
+| analysis-qa | ✓ | ✓ | ✓ |
+| explain-methodology | ✓ | ✓ | ✓ |
 | impact-quantification | ✓ | ✓ | ✓ |
 
-### 06-workflow-optimization/ — 4 skills
+### 06-workflow-optimization/ — 2 skills
 | Skill | scripts | references | assets |
 |-------|:-------:|:----------:|:------:|
 | analysis-planning | — | ✓ | ✓ |
-| context-packager | ✓ | ✓ | ✓ |
-| peer-review-template | — | ✓ | ✓ |
-| analysis-retrospective | — | ✓ | ✓ |
+| data-context-setup | ✓ | ✓ | ✓ |
 
 ## Summary Statistics
 
 | | Count |
 |-|------:|
-| Total skills | 31 |
+| Total skills | 26 |
 | Categories | 6 |
-| Skills with scripts | 21 |
-| Skills with references | 31 |
-| Skills with assets | 31 |
+| Skills with scripts | 22 |
+| Skills with references | 26 |
+| Skills with assets | 26 |
 
 ## Adding Company-Specific Content
 
-Drop files into any skill's `references/` folder to give Claude persistent context without modifying the core `SKILL.md`:
+The fastest route is a project-level `DATA_CONTEXT.md` (run `/data-analytics:setup-data-context`), which every skill reads. For skill-specific context, you can also drop files into any skill's `references/` folder to give Claude persistent context without modifying the core `SKILL.md`:
 
 ```
 skill-name/

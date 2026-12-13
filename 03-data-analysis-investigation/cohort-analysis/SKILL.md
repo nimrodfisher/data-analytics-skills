@@ -1,32 +1,39 @@
 ---
 name: cohort-analysis
-description: Time-based cohort analysis with retention and behaviour tracking. Activate when you need to measure how groups of users/customers behave over time — retention rates, revenue by cohort, or feature adoption curves.
+description: Cohort retention analysis, grouping users by signup or first purchase date and tracking how many stay active over time, with retention matrix, heatmap, and curves. Use when asked "are we retaining users better than last quarter?", for N-day/weekly/monthly retention, churn timing, comparing acquisition cohorts by channel or plan, or LTV inputs.
 ---
 
-# When to use
-- A stakeholder asks "are we retaining users better than last quarter?"
-- You need to measure N-day, weekly, or monthly retention for a product or feature
-- You want to compare how different acquisition cohorts (by channel, plan, or signup date) perform over their lifetime
-- You're investigating churn and need to identify at which period users typically leave
+# Cohort Analysis
 
-# Process
-1. **Define the cohort and activity** — clarify: cohort grouping (signup month, first purchase date, etc.) and retention event (login, purchase, feature use). Document in the report header.
-2. **Pull or build the data** — if starting from a database, use `scripts/cohort_query.sql` as the starting point. Adapt the `cohort_date` and `activity_date` columns to your schema.
-3. **Build the cohort table** — run `scripts/cohort_builder.py` to produce a cohort × period membership table from event data. Output is a CSV with `user_id`, `cohort_period`, `activity_period`.
-4. **Compute the retention matrix** — run `scripts/retention_matrix.py` on the cohort table to generate the period-over-period retention rates. Output is an N×M matrix (cohort × period).
-5. **Visualise** — run `scripts/cohort_visualizer.py` to render a heatmap of the retention matrix and a time-series of retention curves per cohort.
-6. **Interpret findings** — consult `references/retention_metrics_glossary.md` for metric definitions and `references/cohort_definition_patterns.md` for pattern recognition.
-7. **Write the report** — fill `assets/cohort_report_template.md`. For a visual deliverable, fill in the `assets/retention_matrix.html` heatmap template.
+Aggregate retention hides everything. Cohorts show whether newer users behave better or worse, and when they leave.
 
-# Inputs the skill needs
-- Required: event data with `user_id`, `cohort_date` (e.g. `signup_date`), `activity_date`
-- Required: cohort grouping granularity (daily / weekly / monthly)
-- Required: retention event definition — what counts as "active" or "retained"?
-- Optional: minimum cohort size (recommend ≥ 100 users; smaller cohorts have noisy rates)
-- Optional: number of periods to track (e.g. 12 months)
-- Optional: cohort attributes to segment by (acquisition channel, plan tier, geography)
+## When to use
+- "Is retention improving?" for a product, feature, or plan
+- N-day, weekly, or monthly retention curves
+- Comparing cohorts by acquisition channel, plan, geography, or signup period
+- Finding the period where users typically churn
+- Inputs for LTV or payback calculations
 
-# Output
-- `assets/cohort_report_template.md` (filled) — narrative interpretation and retention figures
-- `assets/retention_matrix.html` (filled) — colour-coded retention heatmap
-- `scripts/retention_matrix.py` output CSV — raw retention rates for downstream use
+## Process
+1. **Define cohort and activity**: cohort grouping (signup month, first purchase week) and what counts as retained (login, purchase, key action). Write both in the report header. "Active" is a decision, not a given.
+2. **Get the data**: adapt `scripts/cohort_query.sql` (set `cohort_date` and `activity_date`) to produce `user_id, cohort_date, activity_date`.
+3. **Build cohorts**: `scripts/cohort_builder.py --input events.csv --granularity monthly --output cohort_table.csv`.
+4. **Retention matrix**: `scripts/retention_matrix.py --input cohort_table.csv --output retention.csv` gives cohort × period retention rates.
+5. **Visualize**: `scripts/cohort_visualizer.py --input retention.csv --output heatmap.png` (add `--chart curves` for retention curves). Requires matplotlib and seaborn.
+6. **Interpret**: compare curves at the same age (e.g. month-3 retention by cohort), look for where curves flatten (the retained core), and flag cohorts that are too young or too small. See `references/retention_metrics_glossary.md` and `references/cohort_definition_patterns.md`.
+7. **Report**: `assets/cohort_report_template.md` and/or `assets/retention_matrix.html` heatmap.
+
+## Inputs the skill needs
+- Required: events with `user_id`, cohort date, activity date
+- Required: granularity and retention-event definition
+- Optional: minimum cohort size (≥ 100 recommended), periods to track, segment attributes
+
+## Output
+- Retention matrix CSV, heatmap, and curves
+- Report: definitions, key retention numbers, cohort comparison, where users drop, implications
+
+## Common traps
+- Comparing recent cohorts with incomplete periods (the right-hand triangle) to mature ones
+- Small cohorts producing noisy rates that look like trends
+- Mixing "retained in period N" (classic) with "active in N or later" (rolling) definitions
+- Calendar-period retention (December cohort) confounded with seasonality
