@@ -12,7 +12,7 @@ A library of 26 reusable analytical skill definitions for Claude, organized into
 python validate_skills.py
 ```
 
-Checks every skill directory for: presence of `SKILL.md`, valid YAML frontmatter (`name:`, `description:`), and required sections (`## When to use`, `## Process`, `## Inputs the skill needs`, `## Output`). Run after adding or modifying any `SKILL.md`.
+Errors on: missing `SKILL.md` or frontmatter, `name` not equal to the folder, description empty or over 1024 chars, missing core sections (`## When to use`, `## Process`, `## Inputs the skill needs`, `## Output`), referenced `scripts/`/`references/`/`assets/` files that don't exist, and `--flags` shown next to a script that the script doesn't define. Warns on missing `## Common traps`, thin descriptions, and SKILL.md over 80 lines (`--strict` fails on warnings). CI runs it via `.github/workflows/validate.yml`. Run it after adding or changing any `SKILL.md`.
 
 ## Running Python utility scripts
 
